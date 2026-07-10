@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hackathon — Universal Prompt Playbook (Any Domain)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .copy-btn{transition:all .2s}.copy-btn:hover{transform:scale(1.05)}.copy-btn.copied{background-color:#10b981!important}
+        pre{white-space:pre-wrap;word-wrap:break-word}
+        .phase-card{transition:all .3s ease}.phase-card:hover{box-shadow:0 10px 40px rgba(0,0,0,.1)}
+        .ph{background:#fef3c7;padding:1px 5px;border-radius:3px;font-weight:700;color:#92400e;font-family:monospace;font-size:0.85em}
+        .ph.filled{background:#d1fae5;color:#065f46}
+        .dep-arrow{color:#6366f1;font-weight:bold}
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+<header class="bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 text-white py-10 px-6 shadow-lg">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold mb-2">🚀 AI Hackathon — Universal Prompt Playbook</h1>
+        <p class="text-xl text-indigo-200">Works for ANY domain: Telecom • Healthcare • Retail • Banking • Aerospace • Manufacturing • Logistics</p>
+        <div class="mt-4 flex gap-3 flex-wrap">
+            <span class="bg-indigo-700 px-3 py-1 rounded-full text-sm">⏱️ 3.5hr Sprint</span>
+            <span class="bg-indigo-700 px-3 py-1 rounded-full text-sm">📦 10 Deliverables</span>
+            <span class="bg-indigo-700 px-3 py-1 rounded-full text-sm">🔄 Domain-Agnostic</span>
+            <span class="bg-indigo-700 px-3 py-1 rounded-full text-sm">🔗 Dependency-Linked</span>
+            <span class="bg-indigo-700 px-3 py-1 rounded-full text-sm">💯 100 Marks</span>
+        </div>
+    </div>
+</header>
+
+<nav class="bg-white shadow sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-3 flex gap-2 overflow-x-auto text-xs">
+        <a href="#placeholders" class="px-3 py-1 bg-amber-100 text-amber-800 rounded-full hover:bg-amber-200 whitespace-nowrap font-bold">⚡ Placeholders</a>
+        <a href="#dependencies" class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full hover:bg-indigo-200 whitespace-nowrap font-bold">🔗 Strategy A</a>
+        <a href="#strategyB" class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full hover:bg-emerald-200 whitespace-nowrap font-bold">🔥 Strategy B</a>
+        <a href="#p1" class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full hover:bg-blue-200 whitespace-nowrap">P1 Reqts</a>
+        <a href="#p2" class="px-3 py-1 bg-green-100 text-green-800 rounded-full hover:bg-green-200 whitespace-nowrap">P2 DB</a>
+        <a href="#p3" class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full hover:bg-purple-200 whitespace-nowrap">P3 Arch</a>
+        <a href="#p4" class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full hover:bg-pink-200 whitespace-nowrap">P4 UI</a>
+        <a href="#p5" class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full hover:bg-yellow-200 whitespace-nowrap">P5 Specs</a>
+        <a href="#p6" class="px-3 py-1 bg-red-100 text-red-800 rounded-full hover:bg-red-200 whitespace-nowrap font-bold">P6 Code⭐</a>
+        <a href="#p7" class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full hover:bg-orange-200 whitespace-nowrap">P7 Tests</a>
+        <a href="#p8" class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full hover:bg-teal-200 whitespace-nowrap">P8 Trace</a>
+        <a href="#p9" class="px-3 py-1 bg-cyan-100 text-cyan-800 rounded-full hover:bg-cyan-200 whitespace-nowrap">P9 Agent</a>
+        <a href="#p10" class="px-3 py-1 bg-gray-200 text-gray-800 rounded-full hover:bg-gray-300 whitespace-nowrap">P10 Polish</a>
+        <a href="#emergency" class="px-3 py-1 bg-red-200 text-red-800 rounded-full hover:bg-red-300 whitespace-nowrap">🚨 Debug</a>
+    </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-6 py-8">
+
+<!-- PLACEHOLDERS -->
+<section id="placeholders" class="mb-10 bg-amber-50 rounded-xl p-6 shadow border-2 border-amber-400 phase-card">
+    <h2 class="text-2xl font-bold mb-1">⚡ Step 0: Fill Placeholders (5 min on hackathon day)</h2>
+    <p class="text-sm text-amber-800 mb-4">Read the use case → fill these fields → click Apply → all prompts are ready to copy.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div><label class="block text-xs font-bold text-amber-900 mb-1">{{APP_NAME}} <span class="font-normal text-gray-500">— Name of app</span></label><input type="text" id="f_app" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" placeholder="e.g., Fault Tracker, Claim Manager, Patient Intake"></div>
+        <div><label class="block text-xs font-bold text-amber-900 mb-1">{{DOMAIN}} <span class="font-normal text-gray-500">— Industry</span></label><input type="text" id="f_domain" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" placeholder="e.g., Telecom, Healthcare, Retail, Aerospace"></div>
+        <div class="md:col-span-2"><label class="block text-xs font-bold text-amber-900 mb-1">{{PROBLEM_STATEMENT}} <span class="font-normal text-gray-500">— 1-2 sentence problem</span></label><textarea id="f_problem" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" rows="2" placeholder="What the app does and why it's needed"></textarea></div>
+        <div class="md:col-span-2"><label class="block text-xs font-bold text-amber-900 mb-1">{{CASE_STUDY}} <span class="font-normal text-gray-500">— Specific scenario from challenge</span></label><textarea id="f_case" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" rows="2" placeholder="Paste the case study exactly as given"></textarea></div>
+        <div><label class="block text-xs font-bold text-amber-900 mb-1">{{PERSONAS}} <span class="font-normal text-gray-500">— User roles (4-5)</span></label><input type="text" id="f_personas" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" placeholder="e.g., Field Engineer, Supervisor, Analyst, Customer, Admin"></div>
+        <div><label class="block text-xs font-bold text-amber-900 mb-1">{{PRIMARY_ENTITY}} <span class="font-normal text-gray-500">— Main tracked thing (plural)</span></label><input type="text" id="f_primary" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" placeholder="e.g., tickets, claims, orders, faults, patients, applications"></div>
+        <div><label class="block text-xs font-bold text-amber-900 mb-1">{{CHILD_ENTITY}} <span class="font-normal text-gray-500">— Items attached to primary</span></label><input type="text" id="f_child" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" placeholder="e.g., documents, tasks, line_items, test_results, notes"></div>
+        <div><label class="block text-xs font-bold text-amber-900 mb-1">{{KEY_ENTITIES}} <span class="font-normal text-gray-500">— All data objects</span></label><input type="text" id="f_entities" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" placeholder="e.g., Faults, Engineers, Zones, Tasks, Equipment"></div>
+        <div><label class="block text-xs font-bold text-amber-900 mb-1">{{KEY_WORKFLOWS}} <span class="font-normal text-gray-500">— Main process</span></label><input type="text" id="f_workflows" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" placeholder="e.g., Report → Triage → Assign → Resolve → Close"></div>
+        <div><label class="block text-xs font-bold text-amber-900 mb-1">{{STATUSES}} <span class="font-normal text-gray-500">— Status values</span></label><input type="text" id="f_statuses" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" placeholder="e.g., new, triaged, assigned, in_progress, resolved, closed"></div>
+        <div><label class="block text-xs font-bold text-amber-900 mb-1">{{AI_FEATURE_1}} <span class="font-normal text-gray-500">— Analysis/classification</span></label><input type="text" id="f_ai1" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" placeholder="e.g., Fault Classification, Risk Scoring, Gap Analysis"></div>
+        <div><label class="block text-xs font-bold text-amber-900 mb-1">{{AI_FEATURE_2}} <span class="font-normal text-gray-500">— Content generation</span></label><input type="text" id="f_ai2" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" placeholder="e.g., Resolution Suggestion, Customer Email, Report Draft"></div>
+        <div><label class="block text-xs font-bold text-amber-900 mb-1">{{AI_FEATURE_3}} <span class="font-normal text-gray-500">— Assessment/scoring</span></label><input type="text" id="f_ai3" class="w-full border border-amber-300 rounded px-3 py-1.5 text-sm" placeholder="e.g., Readiness Summary, Compliance Check, Quality Score"></div>
+    </div>
+    <div class="mt-4 flex items-center gap-3">
+        <button onclick="applyAll()" class="bg-amber-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-amber-700 shadow">🔄 Apply to All Prompts</button>
+        <button onclick="clearAll()" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-400">Clear</button>
+        <span id="status" class="text-sm text-amber-700"></span>
+    </div>
+</section>
+
+<!-- DEPENDENCY MAP -->
+<section id="dependencies" class="mb-10 bg-indigo-50 rounded-xl p-6 shadow border border-indigo-200 phase-card">
+    <h2 class="text-2xl font-bold mb-3">🔗 Prompt Dependency Map (Strategy A — Docs First)</h2>
+    <p class="text-sm text-gray-600 mb-4">Arrows show what each prompt needs as input. Independent prompts can run in parallel.</p>
+    <div class="bg-white rounded-lg p-4 font-mono text-xs overflow-x-auto">
+<pre class="text-indigo-900">
+WINDOW 1 (Docs):   ┌─P1.1─┐──►┌─P1.2─┐──►┌─P5.1─┐
+                    │Reqts │   │ SSD  │   │Specs │
+                    └──┬───┘   └──────┘   └──────┘
+                       │
+                       ▼
+                    ┌─P2.1─┐                         ┌─P7.1──┐──►┌─P8.1───┐
+                    │  DB  │─────────────────────────►│Tests  │   │Trace   │
+                    └──┬───┘                         └───────┘   └────────┘
+                       │
+WINDOW 2 (Code):       ▼
+                    ┌─P6.1──┐──►┌─P6.2───┐──►┌─P6.3─┐         ┌─P9.1───┐
+                    │Backend│   │Frontend│   │AI Svc│────────►│Review  │
+                    └───────┘   └────────┘   └──────┘         │Agent   │
+                                                               └────────┘
+WINDOW 3 (UI):     ┌─P4.1───┐   (screenshots → wireframe deliverable)
+                    │v0.dev  │
+                    └────────┘
+
+INDEPENDENT:       ┌─P3.1───┐   (uses only placeholders — run anytime)
+                    │Arch    │
+                    └────────┘
+</pre>
+    </div>
+    <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+        <div class="bg-white rounded p-2"><strong>P1.1</strong> → needs: nothing (start here)</div>
+        <div class="bg-white rounded p-2"><strong>P1.2</strong> → needs: <span class="dep-arrow">P1.1 output</span></div>
+        <div class="bg-white rounded p-2"><strong>P2.1</strong> → needs: <span class="dep-arrow">entities from P1.1</span></div>
+        <div class="bg-white rounded p-2"><strong>P3.1</strong> → needs: nothing (parallel)</div>
+        <div class="bg-white rounded p-2"><strong>P4.1</strong> → needs: <span class="dep-arrow">screen list from P1.1</span></div>
+        <div class="bg-white rounded p-2"><strong>P5.1</strong> → needs: <span class="dep-arrow">P1.2 modules + P2.1 tables</span></div>
+        <div class="bg-white rounded p-2"><strong>P6.1</strong> → needs: <span class="dep-arrow">P2.1 DDL (paste it in)</span></div>
+        <div class="bg-white rounded p-2"><strong>P6.2</strong> → needs: <span class="dep-arrow">P6.1 endpoint list</span></div>
+        <div class="bg-white rounded p-2"><strong>P6.3</strong> → needs: <span class="dep-arrow">P6.1 entity structure</span></div>
+        <div class="bg-white rounded p-2"><strong>P7.1</strong> → needs: <span class="dep-arrow">your ACTUAL built endpoints (copy from code)</span></div>
+        <div class="bg-white rounded p-2"><strong>P8.1</strong> → needs: <span class="dep-arrow">your ACTUAL files + endpoints + tables + test IDs</span></div>
+        <div class="bg-white rounded p-2"><strong>P9.1</strong> → needs: <span class="dep-arrow">P6.1 code (reviews it)</span></div>
+    </div>
+</section>
+
+<!-- STRATEGY B -->
+<section id="strategyB" class="mb-10 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 shadow border-2 border-emerald-400 phase-card">
+    <h2 class="text-2xl font-bold mb-2">🔥 Strategy B: Code-First, Reverse-Engineer ALL Docs</h2>
+    <p class="text-sm text-gray-700 mb-3">Build working software FIRST, then upload entire codebase to Google AI Studio (1M context) and generate all documentation in one shot. Docs always match code perfectly.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div class="bg-white rounded-lg p-3 border">
+            <h4 class="font-bold text-emerald-800 text-sm mb-1">⏱️ Strategy B Timeline</h4>
+            <div class="text-xs space-y-1">
+                <div>0:00–0:05 — Read use case, fill placeholders</div>
+                <div>0:05–0:20 — Generate DDL (P2.1 only)</div>
+                <div class="font-bold text-emerald-700">0:20–1:50 — BUILD: Backend + Frontend + AI</div>
+                <div>1:50–2:05 — Get E2E working, verify demo</div>
+                <div class="font-bold text-emerald-700">2:05–2:40 — Upload code → Mega-Prompt → ALL docs</div>
+                <div>2:40–2:50 — Screenshots = wireframes (D5)</div>
+                <div>2:50–3:15 — Code Review Agent (D10)</div>
+                <div>3:15–3:30 — Prompt history + final check</div>
+            </div>
+        </div>
+        <div class="bg-white rounded-lg p-3 border">
+            <h4 class="font-bold text-emerald-800 text-sm mb-1">✅ Why Strategy B?</h4>
+            <ul class="text-xs space-y-1">
+                <li>→ More time on working software (18 marks)</li>
+                <li>→ Docs <strong>always</strong> match code (generated from it)</li>
+                <li>→ Perfect traceability (one source of truth)</li>
+                <li>→ No ID threading across tools</li>
+                <li>→ Works with any AI tool combo</li>
+                <li>→ Faster: ~30 min for all docs vs ~1.5 hrs</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3 class="font-semibold text-emerald-800 mb-2">How to Upload Code to Google AI Studio</h3>
+    <div class="bg-white rounded-lg p-3 border mb-4 text-xs">
+        <p class="mb-1"><strong>Option 1 (fastest):</strong> Upload .py/.html/.sql files directly via 📎 icon in AI Studio chat</p>
+        <p class="mb-1"><strong>Option 2:</strong> Combine all code to clipboard, then paste:</p>
+        <pre class="bg-gray-800 text-green-300 p-2 rounded mt-1">Get-ChildItem backend -Recurse -Filter *.py | ForEach-Object { "# FILE: $($_.Name)`n$(Get-Content $_ -Raw)`n" } | Set-Clipboard</pre>
+    </div>
+
+    <details class="mb-4" open>
+        <summary class="cursor-pointer font-semibold text-emerald-800 text-lg">📋 The Mega-Prompt (generates D1, D2, D3, D4, D6, D8, D9, README)</summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-emerald-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-96 overflow-y-auto prompt">I built this application for an AI-assisted SDLC hackathon. Domain: <span class="ph">{{DOMAIN}}</span>.
+App: "<span class="ph">{{APP_NAME}}</span>" — <span class="ph">{{PROBLEM_STATEMENT}}</span>
+Case study: <span class="ph">{{CASE_STUDY}}</span>
+
+I'm providing my COMPLETE codebase. Read ALL files, then generate these 8 deliverables as production-quality Markdown (or CSV where noted).
+
+---
+## DELIVERABLE 1: Functional Requirements Document
+From my code infer:
+- 5 Personas (from roles in seed_data): name, role, goals, pain points
+- 15+ User Stories (one per endpoint): As a [role], I want [endpoint action], So that [value]. Include Acceptance Criteria (Given/When/Then), Priority.
+- 10+ Business Rules (from CHECK constraints, validations, role checks, transitions)
+- NFRs (from middleware, error handling, CORS, auth patterns)
+- 3 User Journeys (from status transitions: happy, exception, escalation)
+- Screen Requirements (from frontend HTML/JS)
+- Assumptions &amp; Constraints (5+ each)
+
+---
+## DELIVERABLE 2: Architecture Diagrams (Mermaid)
+From imports + file structure, generate 5 Mermaid diagrams:
+1. Logical (layers from folder structure)
+2. Technical (actual tech from imports)
+3. Data Flow (request→service→DB→response)
+4. Integration (LLM calls, file uploads, auth)
+5. Security (middleware chain, RBAC)
+
+---
+## DELIVERABLE 3: Database Design
+From DDL/database.py:
+- Formal schema document
+- Mermaid ER diagram (from foreign keys)
+- Data Dictionary table
+- State machine (from CHECK constraints)
+- Sample data description (from seed_data)
+
+---
+## DELIVERABLE 4: Story-to-Spec Decomposition
+- Modules (one per router file)
+- Epic-to-Story mapping table
+- Workflow definitions (from status transitions)
+- Validation rules (from Pydantic models)
+- Spec units table
+
+---
+## DELIVERABLE 6: SPECS in YAML
+For each endpoint: spec_id, method, path, auth, roles, request fields (from Pydantic), response schema, errors. Also screen specs from frontend + file tree.
+
+---
+## DELIVERABLE 8: Test Cases (CSV)
+Header: TestID,Module,TestType,Priority,Title,Preconditions,Steps,TestData,ExpectedResult,ActualResult,Status
+40+ cases: Positive(10+), Negative(10+), Boundary(5+), Workflow(5+), Security(5+), AI(5+)
+Use MY EXACT endpoint paths, field names, status values, roles.
+
+---
+## DELIVERABLE 9: Traceability Matrix (CSV)
+Header: RequirementID,RequirementTitle,UserStory,Module,SpecID,DatabaseTables,CodeModules,APIEndpoints,TestCaseIDs,AIPromptUsed,AIOutputType,DemoEvidence
+15+ rows. Infer REQs from code. Map to MY ACTUAL tables, files, endpoints. Cross-ref D8 test IDs. No orphans.
+
+---
+## DELIVERABLE: README.md
+Title, overview, features, tech stack, file tree, setup instructions, demo credentials (from seed_data), API reference, AI features description.
+
+---
+OUTPUT each as clearly-separated section. Proper Markdown. CSVs as code blocks.</pre>
+        </div>
+    </details>
+
+    <details class="mb-4">
+        <summary class="cursor-pointer font-semibold text-emerald-800">📋 Split Version (if output gets cut off)</summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-emerald-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-60 overflow-y-auto prompt">## PROMPT B.1 — Generate Docs (D1, D2, D3, D4, D6)
+[Upload code files]
+Read my complete <span class="ph">{{DOMAIN}}</span> application code for "<span class="ph">{{APP_NAME}}</span>". Generate these 5 deliverables as professional Markdown:
+1. Functional Requirements (personas, 15 stories, rules, NFRs, journeys)
+2. Architecture Diagrams (5 Mermaid diagrams from code structure)
+3. Database Design (ER, dictionary, state machine from DDL)
+4. Story-to-Spec Decomposition (modules, epics, workflows from routers)
+5. YAML Specs (one per endpoint from Pydantic models)
+Infer everything from the code. Professional quality.
+
+---
+## PROMPT B.2 — Generate CSVs + README (D8, D9, README)
+[Same uploaded code]
+Read my code for "<span class="ph">{{APP_NAME}}</span>". Generate:
+1. Test Cases CSV (40+): Use MY EXACT endpoints, fields, statuses, roles. Header: TestID,Module,TestType,Priority,Title,Preconditions,Steps,TestData,ExpectedResult,ActualResult,Status
+2. Traceability Matrix CSV (15+ rows): Infer requirements from code, map to MY ACTUAL tables/files/endpoints/tests. No orphans.
+3. README.md: Overview, features, setup, credentials, API reference.</pre>
+        </div>
+    </details>
+
+    <div class="bg-emerald-100 rounded-lg p-3 text-xs">
+        <strong>When to choose Strategy B:</strong> Solo developer, tight on time, want maximum code quality, have Google AI Studio access (1M token context). <br>
+        <strong>When to choose Strategy A:</strong> Team splitting work, want detailed upfront docs, need docs to guide implementation decisions.
+    </div>
+</section>
+
+<!-- PHASE 1 -->
+<section id="p1" class="mb-8 bg-white rounded-xl p-6 shadow phase-card">
+    <div class="flex items-center gap-3 mb-1">
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-bold">P1</span>
+        <h2 class="text-xl font-bold">Requirements & Decomposition</h2>
+        <span class="ml-auto text-xs text-gray-500">⏱️20min | D1(10)+D4(8) marks</span>
+    </div>
+    <p class="text-xs text-gray-500 mb-3">▶ <strong>P1.1</strong> starts everything. <strong>P1.2</strong> needs P1.1 output pasted in.</p>
+
+    <details class="mb-4" open>
+        <summary class="cursor-pointer font-semibold text-blue-800">Prompt 1.1 — Functional Requirements <span class="text-xs text-gray-400">(depends on: nothing)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-blue-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">You are a Senior Business Analyst specializing in <span class="ph">{{DOMAIN}}</span>. Generate a comprehensive Functional Requirements Document for "<span class="ph">{{APP_NAME}}</span>."
+
+## Context
+<span class="ph">{{PROBLEM_STATEMENT}}</span>
+
+## Case Study
+<span class="ph">{{CASE_STUDY}}</span>
+
+## Generate ALL sections:
+### 1. Personas (5+): <span class="ph">{{PERSONAS}}</span> — For each: name, role, goals(3+), pain points(2+)
+### 2. User Stories (15+): ID, As a/I want/So that, Acceptance Criteria (Given/When/Then), Priority, Business Rules
+### 3. Business Rules (10+): validation, workflow transitions, SLA, domain-specific, access control
+### 4. Non-Functional Requirements: performance, security, availability, usability, scalability
+### 5. User Journeys (3): happy path, exception path, escalation path
+### 6. Screen-Level Requirements (6-8 screens): purpose, fields, actions, validations, navigation
+### 7. Assumptions &amp; Constraints (5+ each)
+
+Format as professional Markdown with headings, tables, numbered lists.</pre>
+        </div>
+    </details>
+
+    <details class="mb-4">
+        <summary class="cursor-pointer font-semibold text-blue-800">Prompt 1.2 — Story-to-Spec Decomposition <span class="text-xs text-gray-400">(depends on: P1.1 output)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-blue-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">You are a Technical Product Owner. Decompose the following requirements into implementation-ready spec units for "<span class="ph">{{APP_NAME}}</span>."
+
+## INPUT:
+[PASTE FULL OUTPUT OF PROMPT 1.1 HERE]
+
+## Generate:
+1. Module Breakdown (5-7): MOD-XX: Name — Description
+2. Epic-to-Story Mapping Table: Epic ID | Name | Module | Stories | Priority
+3. Workflow Definitions per module: Trigger → Steps → Decisions → End state → Error handling
+4. Business Rules Registry: ID | Name | Module | Condition | Action | Priority
+5. Validation Rules Registry: ID | Entity.Field | Rule | Error Message | Severity
+6. Spec Units: ID | Story | Component(FE/BE/DB/AI) | Description | I/O | Dependencies | Size(S/M/L)
+
+Format as Markdown with tables.</pre>
+        </div>
+    </details>
+</section>
+
+<!-- PHASE 2 -->
+<section id="p2" class="mb-8 bg-white rounded-xl p-6 shadow phase-card">
+    <div class="flex items-center gap-3 mb-1">
+        <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold">P2</span>
+        <h2 class="text-xl font-bold">Database Design</h2>
+        <span class="ml-auto text-xs text-gray-500">⏱️20min | D3(10) marks</span>
+    </div>
+    <p class="text-xs text-gray-500 mb-3">▶ Uses entities from P1.1. DDL output feeds into <strong>P6.1</strong> (critical link).</p>
+
+    <details class="mb-4" open>
+        <summary class="cursor-pointer font-semibold text-green-800">Prompt 2.1 — Database Schema + ER + Data Dictionary <span class="text-xs text-gray-400">(depends on: P1.1 entities)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-green-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">You are a Database Architect. Design a complete relational database for "<span class="ph">{{APP_NAME}}</span>" in <span class="ph">{{DOMAIN}}</span>.
+
+## Key Info:
+- Primary entity: <span class="ph">{{PRIMARY_ENTITY}}</span>
+- Child entity: <span class="ph">{{CHILD_ENTITY}}</span>
+- All entities: <span class="ph">{{KEY_ENTITIES}}</span>
+- Workflows: <span class="ph">{{KEY_WORKFLOWS}}</span>
+- Statuses: <span class="ph">{{STATUSES}}</span>
+- Case study: <span class="ph">{{CASE_STUDY}}</span>
+
+## Deliver ALL:
+1. **Logical Model** — All entities, attributes, relationships (8-10 tables min: core + users + workflow + AI content + audit)
+2. **Physical Schema (SQLite DDL)** — CREATE TABLE with PKs, FKs, NOT NULL, DEFAULT, CHECK constraints, indexes, timestamps
+3. **ER Diagram (Mermaid erDiagram)** — Complete with all relationships
+4. **Sample Data (INSERTs)** — 5 users, reference data, 5+ primary records (include case study), 10+ child records
+5. **Data Dictionary** — Table|Column|Type|Nullable|Default|FK|Description
+6. **State Machine** — For each status field: valid values + allowed transitions + triggers
+
+Format as Markdown with SQL code blocks.</pre>
+        </div>
+    </details>
+</section>
+
+<!-- PHASE 3 -->
+<section id="p3" class="mb-8 bg-white rounded-xl p-6 shadow phase-card">
+    <div class="flex items-center gap-3 mb-1">
+        <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-sm font-bold">P3</span>
+        <h2 class="text-xl font-bold">Architecture Diagrams</h2>
+        <span class="ml-auto text-xs text-gray-500">⏱️15min | D2(10) marks</span>
+    </div>
+    <p class="text-xs text-gray-500 mb-3">▶ Independent — uses only placeholders. Run in parallel with anything.</p>
+
+    <details class="mb-4" open>
+        <summary class="cursor-pointer font-semibold text-purple-800">Prompt 3.1 — 5 Architecture Diagrams <span class="text-xs text-gray-400">(depends on: nothing)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-purple-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">You are a Solutions Architect. Generate 5 architecture diagrams for "<span class="ph">{{APP_NAME}}</span>" (<span class="ph">{{DOMAIN}}</span>) in BOTH PlantUML and Mermaid syntax.
+
+Tech: HTML+Tailwind+Alpine.js frontend | Python FastAPI backend | SQLite DB | Google Gemini LLM | JWT auth
+
+## Diagrams:
+1. **Logical Architecture** — Layers + cross-cutting (Auth, Logging, AI)
+2. **Technical Architecture** — Specific technologies per layer
+3. **Data Flow** — E2E for: creation, processing, AI invocation, workflow transition
+4. **Integration Architecture** — LLM API, file storage, notification
+5. **Security Architecture** — Auth flow, RBAC matrix, encryption, audit points
+
+Each: PlantUML (@startuml/@enduml) + Mermaid + 2-sentence description.</pre>
+        </div>
+    </details>
+</section>
+
+<!-- PHASE 4 -->
+<section id="p4" class="mb-8 bg-white rounded-xl p-6 shadow phase-card">
+    <div class="flex items-center gap-3 mb-1">
+        <span class="bg-pink-600 text-white px-3 py-1 rounded-full text-sm font-bold">P4</span>
+        <h2 class="text-xl font-bold">Wireframes / UI</h2>
+        <span class="ml-auto text-xs text-gray-500">⏱️10min | D5(7) marks</span>
+    </div>
+    <p class="text-xs text-gray-500 mb-3">▶ Use in <a href="https://v0.dev" target="_blank" class="text-blue-600 underline">v0.dev</a> / <a href="https://lovable.dev" target="_blank" class="text-blue-600 underline">Lovable</a> / <a href="https://bolt.new" target="_blank" class="text-blue-600 underline">Bolt.new</a>. Depends on screen list from P1.1.</p>
+
+    <details class="mb-4" open>
+        <summary class="cursor-pointer font-semibold text-pink-800">Prompt 4.1 — UI Screens <span class="text-xs text-gray-400">(depends on: P1.1 screens)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-pink-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">Build a professional <span class="ph">{{DOMAIN}}</span> enterprise tool UI for "<span class="ph">{{APP_NAME}}</span>". React + Tailwind. Clean, modern, blue/slate palette.
+
+Context: <span class="ph">{{PROBLEM_STATEMENT}}</span>
+Users: <span class="ph">{{PERSONAS}}</span>
+
+## 7 Screens:
+1. **Dashboard** — KPI cards, recent table, quick actions
+2. **<span class="ph">{{PRIMARY_ENTITY}}</span> List** — Table + badges + filters + search
+3. **Create Form** — Grouped fields, validation, file upload
+4. **Detail/360 View** — Header + Tabs(Items|AI|Activity) + side actions + progress
+5. **Workflow Board** — Kanban by <span class="ph">{{STATUSES}}</span>, cards with key info
+6. **AI Results** — Action buttons for <span class="ph">{{AI_FEATURE_1}}</span>, <span class="ph">{{AI_FEATURE_2}}</span>, <span class="ph">{{AI_FEATURE_3}}</span> + result cards
+7. **Nav Shell** — Sidebar + topbar + breadcrumbs
+
+Generate complete React + Tailwind components. Production quality.</pre>
+        </div>
+    </details>
+</section>
+
+<!-- PHASE 5 -->
+<section id="p5" class="mb-8 bg-white rounded-xl p-6 shadow phase-card">
+    <div class="flex items-center gap-3 mb-1">
+        <span class="bg-yellow-600 text-white px-3 py-1 rounded-full text-sm font-bold">P5</span>
+        <h2 class="text-xl font-bold">SPECS / DSL</h2>
+        <span class="ml-auto text-xs text-gray-500">D6(12) marks</span>
+    </div>
+    <p class="text-xs text-gray-500 mb-3">▶ Needs P1.2 modules + P2.1 table names. Feeds into P6.1.</p>
+
+    <details class="mb-4" open>
+        <summary class="cursor-pointer font-semibold text-yellow-800">Prompt 5.1 — YAML Specs <span class="text-xs text-gray-400">(depends on: P1.2 + P2.1)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-yellow-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">Generate structured YAML specs for "<span class="ph">{{APP_NAME}}</span>" (<span class="ph">{{DOMAIN}}</span>).
+
+## INPUT:
+- Modules: [PASTE MODULE LIST FROM P1.2]
+- Tables: [PASTE TABLE NAMES FROM P2.1]
+- Statuses: <span class="ph">{{STATUSES}}</span>
+
+## Format per spec:
+spec_id, title, module, type(api|screen), endpoint(method,path,roles), request(fields+validations), response(success+errors), business_rules, test_cases
+
+## Generate 14 specs:
+- Auth: login, me (2)
+- <span class="ph">{{PRIMARY_ENTITY}}</span> CRUD: create, list, get, assign, status (5)
+- <span class="ph">{{CHILD_ENTITY}}</span>: add, validate, reject (3)
+- AI: <span class="ph">{{AI_FEATURE_1}}</span>, <span class="ph">{{AI_FEATURE_2}}</span>, <span class="ph">{{AI_FEATURE_3}}</span> (3)
+- Dashboard: stats (1)
+
++ 6-8 screen specs + project file tree
+
+Format as YAML in Markdown.</pre>
+        </div>
+    </details>
+</section>
+
+<!-- PHASE 6 -->
+<section id="p6" class="mb-8 bg-white rounded-xl p-6 shadow phase-card border-2 border-red-300">
+    <div class="flex items-center gap-3 mb-1">
+        <span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-bold">P6 ⭐</span>
+        <h2 class="text-xl font-bold">Working Software (HIGHEST MARKS)</h2>
+        <span class="ml-auto text-xs text-gray-500">⏱️100min | D7(18) marks</span>
+    </div>
+    <div class="bg-red-50 border border-red-200 rounded p-2 mb-3 text-xs text-red-800">⚠️ Start P6.1 at minute 5. Run in parallel with docs. This is 18/100 marks.</div>
+
+    <details class="mb-4" open>
+        <summary class="cursor-pointer font-semibold text-red-800">Prompt 6.1 — Backend (FastAPI) <span class="text-xs text-gray-400">(depends on: P2.1 DDL)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-red-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">Build complete Python FastAPI backend for "<span class="ph">{{APP_NAME}}</span>" (<span class="ph">{{DOMAIN}}</span>).
+
+Context: <span class="ph">{{PROBLEM_STATEMENT}}</span>
+Case: <span class="ph">{{CASE_STUDY}}</span>
+Tech: FastAPI + sqlite3 + Pydantic v2 + python-jose + passlib + google-generativeai + CORS
+
+## DDL: [PASTE COMPLETE DDL FROM P2.1 OUTPUT]
+
+## Endpoints:
+Auth: POST /api/auth/login, GET /api/auth/me
+<span class="ph">{{PRIMARY_ENTITY}}</span>: POST(create), GET(list+filters), GET/{id}(detail), PUT/{id}(update), PUT/{id}/assign, PUT/{id}/status
+<span class="ph">{{CHILD_ENTITY}}</span>: POST(add/upload), GET(list), PUT/{cid}/validate, PUT/{cid}/reject
+AI: POST/{id}/ai/analyze(<span class="ph">{{AI_FEATURE_1}}</span>), POST/{id}/ai/generate(<span class="ph">{{AI_FEATURE_2}}</span>), POST/{id}/ai/assess(<span class="ph">{{AI_FEATURE_3}}</span>)
+Dashboard: GET /api/dashboard/stats
+
+## Must include:
+- JWT auth middleware, RBAC (roles: <span class="ph">{{PERSONAS}}</span>)
+- Audit logging on all state changes
+- Status transition validation
+- Gemini AI with mock fallback (no key = realistic mocks based on case study)
+- seed_data.py (5 users pw:password123, reference data, 5+ records incl case study)
+- requirements.txt, .env.example
+
+Files: main.py, config.py, database.py, models.py, routers/*.py, services/ai_service.py, middleware/auth.py, seed_data.py
+
+COMPLETE code. No placeholders. No TODOs. Runs with: uvicorn main:app --reload</pre>
+        </div>
+    </details>
+
+    <details class="mb-4">
+        <summary class="cursor-pointer font-semibold text-red-800">Prompt 6.2 — Frontend (HTML+Tailwind+Alpine) <span class="text-xs text-gray-400">(depends on: P6.1 endpoints)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-red-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">Build complete SPA for "<span class="ph">{{APP_NAME}}</span>" using HTML5 + Tailwind(CDN) + Alpine.js(CDN). Backend: http://localhost:8000/api/
+
+Context: <span class="ph">{{PROBLEM_STATEMENT}}</span> | Users: <span class="ph">{{PERSONAS}}</span>
+
+## Views:
+1. Login (JWT→localStorage)
+2. Dashboard (metric cards + recent table)
+3. <span class="ph">{{PRIMARY_ENTITY}}</span> List (table+badges+filters+row→detail)
+4. Create Form (grouped fields, validation, file upload)
+5. Detail View (header + tabs: <span class="ph">{{CHILD_ENTITY}}</span> list | AI Actions(<span class="ph">{{AI_FEATURE_1}}</span>,<span class="ph">{{AI_FEATURE_2}}</span>,<span class="ph">{{AI_FEATURE_3}}</span>) | Activity) + side actions + progress bar)
+6. Nav (sidebar+topbar+logout)
+
+Tech: Alpine x-data state, fetch+Bearer header, spinners, toasts, 401→login, responsive.
+Status colors for: <span class="ph">{{STATUSES}}</span>
+
+COMPLETE index.html + api.js. No placeholders.</pre>
+        </div>
+    </details>
+
+    <details class="mb-4">
+        <summary class="cursor-pointer font-semibold text-red-800">Prompt 6.3 — AI Service <span class="text-xs text-gray-400">(depends on: P6.1 entity structure)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-red-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">Generate services/ai_service.py for "<span class="ph">{{APP_NAME}}</span>" (<span class="ph">{{DOMAIN}}</span>). Gemini 1.5-flash + mock fallback.
+
+3 Functions:
+1. analyze() → <span class="ph">{{AI_FEATURE_1}}</span>: Returns {findings:[{item,description,priority}], summary, confidence:0-100}
+2. generate() → <span class="ph">{{AI_FEATURE_2}}</span>: Returns {title, content, key_points:[], suggested_actions:[]}
+3. assess() → <span class="ph">{{AI_FEATURE_3}}</span>: Returns {score:0-100, grade:A-F, recommendation, summary, strengths:[], gaps:[], next_steps:[]}
+
+Mock responses must be realistic for: <span class="ph">{{CASE_STUDY}}</span>
+Include: retry logic, JSON parsing with fallback, audit logging, temperature 0.3.
+Complete code.</pre>
+        </div>
+    </details>
+</section>
+
+<!-- PHASES 7-10 + Emergency -->
+<section id="p7" class="mb-8 bg-white rounded-xl p-6 shadow phase-card">
+    <div class="flex items-center gap-3 mb-1">
+        <span class="bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-bold">P7</span>
+        <h2 class="text-xl font-bold">Test Scripts (from Actual Code)</h2>
+        <span class="ml-auto text-xs text-gray-500">⏱️10min | D8(8) marks</span>
+    </div>
+    <p class="text-xs text-gray-500 mb-3">▶ <strong>Reverse-engineered</strong> from your actual endpoints. Guarantees traceability even across multiple AI tools.</p>
+    <div class="bg-orange-50 border border-orange-200 rounded p-2 mb-3 text-xs text-orange-800">
+        💡 <strong>Step 1:</strong> Copy your real endpoint paths from code (2 min). <strong>Step 2:</strong> Paste into prompt. Tests will match YOUR exact API.
+    </div>
+    <details open>
+        <summary class="cursor-pointer font-semibold text-orange-800">Prompt 7.1 — Test Cases from ACTUAL Endpoints <span class="text-xs text-gray-400">(depends on: your built code)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-orange-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">Generate 40+ functional test cases CSV for "<span class="ph">{{APP_NAME}}</span>" (<span class="ph">{{DOMAIN}}</span>).
+
+## MY ACTUAL API ENDPOINTS (from my code):
+[PASTE YOUR REAL ENDPOINT PATHS HERE - e.g.:]
+POST /api/auth/login
+GET /api/auth/me
+POST /api/[entity]
+GET /api/[entity]
+GET /api/[entity]/{id}
+PUT /api/[entity]/{id}/assign
+PUT /api/[entity]/{id}/status
+...
+
+## MY ACTUAL DATABASE TABLES:
+[PASTE table names from your schema]
+
+## MY ACTUAL STATUS VALUES:
+[PASTE from your CHECK constraints or code]
+
+## MY ACTUAL USER ROLES:
+[PASTE from seed_data.py]
+
+## CSV Header:
+TestID,Module,TestType,Priority,Title,Preconditions,Steps,TestData,ExpectedResult,ActualResult,Status
+
+## Generate 40+ covering:
+- Positive(10+): Each endpoint with valid data
+- Negative(10+): Invalid inputs, auth failures, bad transitions
+- Boundary(5+): Min/max values, limits
+- Workflow E2E(5+): Full creation-to-closure flows
+- Security(5+): Injection, XSS, token, access control
+- AI Validation(5+): Response structure, quality, edge cases
+
+## CRITICAL: Use MY EXACT endpoint paths, table names, status values, roles.
+This ensures 100% traceability to actual code.
+Leave ActualResult+Status empty. Valid CSV, double-quote commas.</pre>
+        </div>
+    </details>
+</section>
+
+<section id="p8" class="mb-8 bg-white rounded-xl p-6 shadow phase-card">
+    <div class="flex items-center gap-3 mb-1">
+        <span class="bg-teal-600 text-white px-3 py-1 rounded-full text-sm font-bold">P8</span>
+        <h2 class="text-xl font-bold">Traceability Matrix (from Actual Artifacts)</h2>
+        <span class="ml-auto text-xs text-gray-500">⏱️10min | D9(9) marks</span>
+    </div>
+    <p class="text-xs text-gray-500 mb-3">▶ <strong>Reverse-engineered</strong> from reality. No forward-threading needed. Works across ANY combination of AI tools.</p>
+    <div class="bg-teal-50 border border-teal-200 rounded p-2 mb-3 text-xs text-teal-800">
+        💡 <strong>Step 1:</strong> Copy: file list + endpoints + tables + test IDs from your project (3 min). <strong>Step 2:</strong> Paste into prompt. AI builds a perfectly consistent matrix.
+    </div>
+    <details open>
+        <summary class="cursor-pointer font-semibold text-teal-800">Prompt 8.1 — Matrix from ACTUAL Artifacts <span class="text-xs text-gray-400">(depends on: your built code + P7.1)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-teal-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">Generate traceability matrix CSV for "<span class="ph">{{APP_NAME}}</span>" (<span class="ph">{{DOMAIN}}</span>).
+
+Providing my ACTUAL built artifacts. Reverse-engineer requirements from what exists, map everything consistently.
+
+## MY ACTUAL PROJECT FILES:
+[PASTE file list - e.g.: dir /s /b *.py]
+
+## MY ACTUAL API ENDPOINTS:
+[PASTE from routers]
+
+## MY ACTUAL DATABASE TABLES:
+[PASTE from schema]
+
+## MY TEST CASE IDs:
+[PASTE range from CSV, e.g., TC-001 to TC-042]
+
+## MY AI FEATURES:
+1. <span class="ph">{{AI_FEATURE_1}}</span> — /ai/analyze
+2. <span class="ph">{{AI_FEATURE_2}}</span> — /ai/generate
+3. <span class="ph">{{AI_FEATURE_3}}</span> — /ai/assess
+
+## INSTRUCTIONS:
+1. Infer 15 requirements (REQ-001 to REQ-015) from what my system does
+2. Infer user stories, modules, specs from endpoints + file structure
+3. Map to MY ACTUAL table names, file paths, endpoints, test IDs
+4. Mark AI requirements with AIPromptUsed=Yes
+
+## Columns:
+RequirementID,RequirementTitle,UserStory,Module,SpecID,DatabaseTables,CodeModules,APIEndpoints,TestCaseIDs,AIPromptUsed,AIOutputType,DemoEvidence
+
+## RULES:
+- Use ONLY names I provided (don't invent different ones)
+- Every REQ has at least 1 test (no orphans)
+- DemoEvidence: "demo-XX-description.png"
+- Internally consistent IDs
+
+Valid CSV. Double-quote fields with commas.</pre>
+        </div>
+    </details>
+</section>
+
+<section id="p9" class="mb-8 bg-white rounded-xl p-6 shadow phase-card">
+    <div class="flex items-center gap-3 mb-1">
+        <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-bold">P9</span>
+        <h2 class="text-xl font-bold">Code Review Agent</h2>
+        <span class="ml-auto text-xs text-gray-500">⏱️15min | D10(8) marks</span>
+    </div>
+    <p class="text-xs text-gray-500 mb-3">▶ Reviews YOUR code from P6.1. Self-contained single-file app.</p>
+    <details open>
+        <summary class="cursor-pointer font-semibold text-cyan-800">Prompt 9.1 — Review Agent <span class="text-xs text-gray-400">(depends on: P6.1 code exists)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-cyan-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">Build single-file Code Review Agent (review_agent.py) with FastAPI + embedded HTML UI.
+
+Does: reads .py files from project dir → sends to Gemini → returns SonarQube-style quality report.
+
+Endpoints: GET / (HTML UI), POST /api/review ({project_path}→results), GET /api/review/history
+
+12-point checklist (each 1-10): Maintainability, Readability, Modularity, Standards, Naming, DRY, Exceptions, Security, Config, DB Access, Testability, Spec Traceability
+
+Returns: {overall_score:0-100, grade:A-F, checklist_results:[{criterion,score,findings,severity}], critical_issues, major_issues, minor_issues, recommendations, strengths, summary}
+
+UI: Tailwind+Alpine embedded. Score gauge, grade badge, checklist table, expandable issues, recommendations.
+Mock: score ~72 (B), 1 critical + 3 major + 5 minor realistic findings.
+Run: uvicorn review_agent:app --port 8001
+
+COMPLETE single file. No placeholders.</pre>
+        </div>
+    </details>
+</section>
+
+<section id="p10" class="mb-8 bg-white rounded-xl p-6 shadow phase-card">
+    <div class="flex items-center gap-3 mb-1">
+        <span class="bg-gray-600 text-white px-3 py-1 rounded-full text-sm font-bold">P10</span>
+        <h2 class="text-xl font-bold">Polish</h2>
+        <span class="ml-auto text-xs text-gray-500">⏱️10min</span>
+    </div>
+    <details open>
+        <summary class="cursor-pointer font-semibold text-gray-800">Prompt 10.1 — README + Prompt History <span class="text-xs text-gray-400">(depends on: all)</span></summary>
+        <div class="relative mt-2">
+            <button onclick="copyP(this)" class="copy-btn absolute top-2 right-2 bg-gray-600 text-white px-3 py-1 rounded text-xs z-10">📋 Copy</button>
+            <pre class="bg-gray-900 text-green-300 p-4 rounded-lg text-xs max-h-80 overflow-y-auto prompt">Generate README.md for "<span class="ph">{{APP_NAME}}</span>" (AI hackathon project).
+Include: Title+badges, Overview, Features(10+), Tech Stack table, Architecture summary, File tree, Setup (prereqs→install→.env→seed→run→URLs), Demo credentials(5 users), API table, AI features, 10 Deliverables list, Tools Used.
+
+ALSO generate prompt-history.md template:
+Title, Summary table (prompts, tools, duration, lines), Per-prompt log (tool, phase, purpose, text, output, deliverable), AI Impact Assessment.</pre>
+        </div>
+    </details>
+</section>
+
+<!-- EMERGENCY -->
+<section id="emergency" class="mb-8 bg-red-50 rounded-xl p-6 shadow border border-red-200 phase-card">
+    <h2 class="text-xl font-bold mb-3">🚨 Emergency Debug Prompts <span class="text-sm font-normal text-gray-500">(self-contained, no dependencies)</span></h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3 border text-xs">
+            <h4 class="font-bold text-red-700 mb-1">Backend Won't Start</h4>
+            <pre class="bg-gray-800 text-green-300 p-2 rounded">FastAPI fails: [PASTE ERROR]
+Files: [PASTE relevant file]
+Fix. Complete corrected code.</pre>
+        </div>
+        <div class="bg-white rounded-lg p-3 border text-xs">
+            <h4 class="font-bold text-red-700 mb-1">CORS Error</h4>
+            <pre class="bg-gray-800 text-green-300 p-2 rounded">Frontend can't reach backend:
+[PASTE browser error]
+CORS config: [PASTE]
+Fix both sides.</pre>
+        </div>
+        <div class="bg-white rounded-lg p-3 border text-xs">
+            <h4 class="font-bold text-red-700 mb-1">Database Error</h4>
+            <pre class="bg-gray-800 text-green-300 p-2 rounded">SQLite error: [PASTE]
+Schema: [PASTE DDL]
+Code: [PASTE query]
+Fix.</pre>
+        </div>
+        <div class="bg-white rounded-lg p-3 border text-xs">
+            <h4 class="font-bold text-red-700 mb-1">Need Mock LLM Responses</h4>
+            <pre class="bg-gray-800 text-green-300 p-2 rounded">Gemini API failing. Need 3 mock Python
+dicts for my AI features based on:
+<span class="ph">{{CASE_STUDY}}</span>
+Realistic, domain-appropriate for <span class="ph">{{DOMAIN}}</span>.</pre>
+        </div>
+    </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="mb-8 bg-white rounded-xl p-6 shadow phase-card">
+    <h2 class="text-xl font-bold mb-3">✅ Execution Checklist</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-1 text-xs">
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>0:00</b> Read use case, fill placeholders</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>0:05</b> START P6.1 backend (Window 2)</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>0:05</b> Run P1.1 requirements (Window 1)</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>0:15</b> Run P1.2 SSD (paste P1.1)</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>0:20</b> D1+D4 saved ✓</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>0:20</b> Run P2.1 database</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>0:35</b> D3 saved ✓ — paste DDL into P6.1 if needed</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>0:35</b> Run P3.1 architecture (parallel)</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>0:45</b> Run P5.1 specs (uses P1.2+P2.1)</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>0:55</b> D2+D5+D6 saved ✓ (P4.1 in v0.dev)</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>1:05</b> P6.1 backend ready — test it</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>1:30</b> Backend running ✓ Run P6.2</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>2:00</b> Frontend connected ✓</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>2:30</b> AI features working/mocked ✓</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>2:45</b> E2E demo flow works ✓ D7 done</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>2:45</b> GATHER: Copy file list + endpoints + tables (3 min)</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>2:48</b> Run P7.1 (tests from ACTUAL code)</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>2:55</b> Run P8.1 (matrix from ACTUAL artifacts)</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>3:05</b> D8+D9 saved ✓</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>3:05</b> Run P9.1 review agent</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>3:20</b> D10 ✓ Review your own code</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>3:25</b> Run P10.1 README + prompt history</label>
+        <label class="flex items-center gap-2 p-1.5 rounded hover:bg-gray-50"><input type="checkbox" class="w-3.5 h-3.5"> <b>3:30</b> ALL 10 DELIVERABLES DONE 🎉</label>
+    </div>
+</section>
+
+<!-- PRO TIPS -->
+<section class="mb-8 bg-indigo-50 rounded-xl p-6 shadow phase-card">
+    <h2 class="text-xl font-bold mb-3">💡 Pro Tips</h2>
+    <ul class="space-y-1.5 text-sm">
+        <li>→ <b>Start P6.1 at minute 5</b> — longest gen. Let it cook while you do docs.</li>
+        <li>→ <b>SQLite = zero setup</b> — <code>import sqlite3</code>. No Docker, no server, no installs.</li>
+        <li>→ <b>Mock LLM always</b> — Keep hardcoded fallbacks. API quota dies mid-demo? You survive.</li>
+        <li>→ <b>Screenshots = wireframes</b> — Working app screenshots double as D5 evidence.</li>
+        <li>→ <b>Review Agent on YOUR code</b> — Ultimate demo moment. Meta-SDLC awareness.</li>
+        <li>→ <b>Save every prompt</b> — Jury explicitly scores prompt history.</li>
+        <li>→ <b>Complete > Perfect</b> — Basic deliverable (partial marks) beats missing one (0).</li>
+        <li>→ <b>Same AI session</b> — Context carries. Use one chat for P6.1→P6.2→P6.3.</li>
+        <li>→ <b>Stuck >10 min?</b> — Move on. Come back with emergency debug prompt.</li>
+        <li>→ <b>This works for ANY domain</b> — Just change the placeholders. Structure is universal.</li>
+    </ul>
+</section>
+
+</main>
+
+<footer class="bg-gray-800 text-gray-300 py-6 px-6 text-center text-sm">
+    <p>AI Hackathon — Universal Prompt Playbook | Any Domain, Any Use Case</p>
+    <p class="mt-1 text-gray-500">Fill placeholders → Follow dependency chain → Copy & paste → Build everything in 3.5 hours 🏆</p>
+</footer>
+
+<script>
+function getValues(){
+    return {
+        '{{APP_NAME}}': document.getElementById('f_app').value,
+        '{{DOMAIN}}': document.getElementById('f_domain').value,
+        '{{PROBLEM_STATEMENT}}': document.getElementById('f_problem').value,
+        '{{CASE_STUDY}}': document.getElementById('f_case').value,
+        '{{PERSONAS}}': document.getElementById('f_personas').value,
+        '{{PRIMARY_ENTITY}}': document.getElementById('f_primary').value,
+        '{{CHILD_ENTITY}}': document.getElementById('f_child').value,
+        '{{KEY_ENTITIES}}': document.getElementById('f_entities').value,
+        '{{KEY_WORKFLOWS}}': document.getElementById('f_workflows').value,
+        '{{STATUSES}}': document.getElementById('f_statuses').value,
+        '{{AI_FEATURE_1}}': document.getElementById('f_ai1').value,
+        '{{AI_FEATURE_2}}': document.getElementById('f_ai2').value,
+        '{{AI_FEATURE_3}}': document.getElementById('f_ai3').value,
+    };
+}
+
+function applyAll(){
+    const vals=getValues();
+    let count=0;
+    document.querySelectorAll('.ph').forEach(el=>{
+        const key=el.textContent.trim();
+        if(vals[key] && vals[key].trim()){
+            el.textContent=vals[key];
+            el.classList.add('filled');
+            count++;
+        }
+    });
+    document.getElementById('status').textContent=`✅ Applied to ${count} placeholders!`;
+}
+
+function clearAll(){
+    document.querySelectorAll('.ph').forEach(el=>{
+        // Reset to original placeholder
+        const filled=el.classList.contains('filled');
+        if(filled){
+            el.classList.remove('filled');
+        }
+    });
+    document.querySelectorAll('input[type=text],textarea').forEach(i=>i.value='');
+    document.getElementById('status').textContent='Cleared.';
+    location.reload();
+}
+
+function copyP(btn){
+    const pre=btn.parentElement.querySelector('pre');
+    const tmp=document.createElement('div');
+    tmp.innerHTML=pre.innerHTML;
+    const text=tmp.textContent||tmp.innerText;
+    navigator.clipboard.writeText(text).then(()=>{
+        const o=btn.textContent;
+        btn.textContent='✅ Copied!';btn.classList.add('copied');
+        setTimeout(()=>{btn.textContent=o;btn.classList.remove('copied')},2000);
+    }).catch(()=>{
+        const ta=document.createElement('textarea');ta.value=text;
+        document.body.appendChild(ta);ta.select();document.execCommand('copy');
+        document.body.removeChild(ta);
+        const o=btn.textContent;
+        btn.textContent='✅ Copied!';btn.classList.add('copied');
+        setTimeout(()=>{btn.textContent=o;btn.classList.remove('copied')},2000);
+    });
+}
+
+document.querySelectorAll('nav a').forEach(l=>{
+    l.addEventListener('click',e=>{
+        e.preventDefault();
+        document.querySelector(l.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    });
+});
+</script>
+</body>
+</html>
