@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Story-to-Spec Decomposition — AI Knowledge Discovery & Decision Assistant</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin:0; background:#f4f7fb; color:#10233f; line-height:1.6; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .hero { background: linear-gradient(135deg, #0b2d4f, #1763b8); color:white; padding:28px; border-radius:16px; }
+    .card { background:white; border-radius:14px; padding:20px; margin:20px 0; box-shadow:0 6px 18px rgba(0,0,0,.06); }
+    h1,h2,h3 { margin-top:0; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; }
+    th, td { padding:10px; border:1px solid #dfe8f1; text-align:left; vertical-align:top; }
+    th { background:#eef6ff; }
+    .pill { display:inline-block; padding:4px 8px; border-radius:999px; background:#e6f3ff; color:#0d5aa7; font-size:12px; font-weight:700; margin-bottom:8px; }
+    ul { margin:6px 0 0 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>Story-to-Spec Decomposition (SSD)</h1>
+      <p><strong>Project:</strong> AI Knowledge Discovery & Decision Assistant</p>
+      <p><strong>Purpose:</strong> Convert requirements and user stories into a specification-ready implementation structure.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Purpose</h2>
+      <p>This SSD converts the approved functional requirements and user stories into a structured, implementation-ready decomposition. It emphasizes:</p>
+      <ul>
+        <li>Quality of decomposition</li>
+        <li>Logical modularization</li>
+        <li>Story granularity</li>
+        <li>Workflow clarity</li>
+        <li>Readiness for specification generation</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Decomposition Principles</h2>
+      <ol>
+        <li><strong>Capability-based modularization</strong>: Stories are grouped into cohesive modules rather than isolated features.</li>
+        <li><strong>Spec-ready granularity</strong>: Each story is decomposed into units that can be implemented, tested, and specified clearly.</li>
+        <li><strong>Workflow-first thinking</strong>: The decomposition follows the end-to-end journey from upload to review.</li>
+        <li><strong>Traceable design</strong>: Every unit maps back to requirements and stories.</li>
+        <li><strong>Implementation readiness</strong>: Each module can be specified without hidden assumptions.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>3. Logical Modularization</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Purpose</th>
+            <th>Primary Stories</th>
+            <th>Primary FRs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>M1. Intake & Document Management</td><td>Upload, validation, metadata, lifecycle state</td><td>US-001, US-002, US-004</td><td>FR-001, FR-002, FR-005</td></tr>
+          <tr><td>M2. Extraction & Enrichment</td><td>Parsing, entity/topic extraction, summarization</td><td>US-003</td><td>FR-002, FR-003</td></tr>
+          <tr><td>M3. Knowledge Indexing</td><td>Chunking, embedding, indexing, persistence</td><td>US-004</td><td>FR-004, FR-005</td></tr>
+          <tr><td>M4. Query & Retrieval Orchestration</td><td>Semantic search, hybrid retrieval, filtering</td><td>US-005, US-007, US-008</td><td>FR-006, FR-007, FR-008</td></tr>
+          <tr><td>M5. Conversation & Context Management</td><td>Chat flow, session history, follow-up context</td><td>US-005, US-006</td><td>FR-007</td></tr>
+          <tr><td>M6. Insight & Reasoning</td><td>Conflict detection, summarization, recommendations</td><td>US-009, US-010</td><td>FR-009, FR-010, FR-011</td></tr>
+          <tr><td>M7. Governance & Administration</td><td>Access control, library management, observability</td><td>US-004</td><td>FR-005, FR-012</td></tr>
+          <tr><td>M8. User Experience & Presentation</td><td>UI states, citations, accessibility, notifications</td><td>US-001 to US-010</td><td>FR-007, FR-008, FR-011</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>4. Story Granularity Assessment</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Story</th>
+            <th>Assessment</th>
+            <th>Recommendation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>US-001</td><td>Medium</td><td>Keep as one story if UI and backend are split into sub-tasks; otherwise split upload UI and batch processing service.</td></tr>
+          <tr><td>US-002</td><td>Small</td><td>Suitable as-is.</td></tr>
+          <tr><td>US-003</td><td>Medium</td><td>Split into metadata display and metadata correction workflow.</td></tr>
+          <tr><td>US-004</td><td>Medium</td><td>Split into library operations and index lifecycle management.</td></tr>
+          <tr><td>US-005</td><td>Medium</td><td>Suitable as-is, with sub-acceptance for answer generation, citation, and no-result handling.</td></tr>
+          <tr><td>US-006</td><td>Medium</td><td>Suitable as-is with explicit context-window requirements.</td></tr>
+          <tr><td>US-007</td><td>Medium</td><td>Split into filter UI and retrieval enforcement.</td></tr>
+          <tr><td>US-008</td><td>Medium</td><td>Suitable as-is, but with explicit citation rendering requirements.</td></tr>
+          <tr><td>US-009</td><td>Large</td><td>Split into conflict detection engine and conflict presentation UX.</td></tr>
+          <tr><td>US-010</td><td>Medium</td><td>Split into recommendation generation and recommendation presentation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>5. Workflow Clarity</h2>
+      <ol>
+        <li><strong>Upload</strong>: User submits documents and receives validation and upload status.</li>
+        <li><strong>Process</strong>: The system parses content, extracts entities/topics, and creates summaries.</li>
+        <li><strong>Index</strong>: Text is chunked, embedded, and stored with metadata for retrieval.</li>
+        <li><strong>Query</strong>: User submits a natural-language question, optionally scoped by filters.</li>
+        <li><strong>Retrieve</strong>: The system retrieves relevant chunks using semantic and keyword logic.</li>
+        <li><strong>Reason</strong>: The system generates an answer, supports citations, and flags conflicts.</li>
+        <li><strong>Review</strong>: The user inspects evidence, corrects metadata if needed, and proceeds to decision support.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>6. Specification-Ready Decomposition</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Work Package</th>
+            <th>Description</th>
+            <th>Spec Inputs Needed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>WP-01 Intake & Validation</td><td>File type support, upload progress, duplicate handling</td><td>FR-001, US-001, US-002</td></tr>
+          <tr><td>WP-02 Document Processing</td><td>Parsing, OCR, chunking, document structure</td><td>FR-002, US-002</td></tr>
+          <tr><td>WP-03 Metadata & Enrichment</td><td>Entity extraction, summaries, topics</td><td>FR-003, US-003</td></tr>
+          <tr><td>WP-04 Embedding & Indexing</td><td>Embedding generation, persistence, index maintenance</td><td>FR-004, FR-005, US-004</td></tr>
+          <tr><td>WP-05 Semantic Retrieval</td><td>Vector search, hybrid retrieval, filters</td><td>FR-006, FR-007, US-007, US-008</td></tr>
+          <tr><td>WP-06 Conversation Layer</td><td>Session memory, multi-turn context, accessibility</td><td>FR-007, US-005, US-006</td></tr>
+          <tr><td>WP-07 Insight Generation</td><td>Conflict detection, recommendations, evidence explanation</td><td>FR-009, FR-010, FR-011, US-009, US-010</td></tr>
+          <tr><td>WP-08 Governance & Ops</td><td>Permissions, audits, library management, observability</td><td>FR-005, FR-012, US-004</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>7. Final Assessment</h2>
+      <ul>
+        <li><strong>Quality of decomposition:</strong> High</li>
+        <li><strong>Logical modularization:</strong> Strong</li>
+        <li><strong>Story granularity:</strong> Mostly appropriate, with a few stories needing splitting</li>
+        <li><strong>Workflow clarity:</strong> Strong and easy to follow</li>
+        <li><strong>Readiness for specification generation:</strong> High</li>
+      </ul>
+      <p>The current requirements and stories are suitable for a disciplined specification phase. The main improvement is to split a few complex stories, especially around conflict detection and metadata correction, so implementation teams can scope them more precisely.</p>
+    </div>
+  </div>
+</body>
+</html>
