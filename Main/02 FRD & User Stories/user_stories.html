@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Stories — AKDDA | Team 8</title>
+<style>
+  :root {
+    --primary:#1a3a5c; --accent:#0078d4; --accent2:#00b4d8;
+    --bg:#f4f7fb; --surface:#ffffff; --border:#d0dce8;
+    --text:#1e2d3d; --muted:#5a6a7a;
+    --must:#d32f2f; --should:#f57c00; --could:#388e3c;
+    --approved:#1565c0; --tag-bg:#e3f0fb; --code-bg:#f0f4f8;
+    --epic1:#1565c0; --epic2:#6a1b9a; --epic3:#00695c;
+    --epic4:#e65100; --epic5:#37474f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);
+    color:var(--text);font-size:14px;line-height:1.6;}
+  header{background:linear-gradient(135deg,var(--primary) 0%,#0d2137 100%);
+    color:#fff;padding:36px 48px 28px;border-bottom:4px solid var(--accent2);}
+  header h1{font-size:26px;font-weight:700;margin-bottom:6px;}
+  header h2{font-size:15px;font-weight:400;opacity:.85;margin-bottom:16px;}
+  .meta-grid{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:12px;opacity:.9;}
+  .meta-grid span{background:rgba(255,255,255,.12);padding:3px 10px;border-radius:12px;}
+  nav{background:var(--primary);padding:0 48px;display:flex;flex-wrap:wrap;gap:2px;}
+  nav a{color:#a8c8e8;text-decoration:none;padding:10px 16px;font-size:12px;
+    font-weight:500;border-bottom:3px solid transparent;transition:all .2s;}
+  nav a:hover{color:#fff;border-bottom-color:var(--accent2);}
+  main{max-width:1100px;margin:32px auto;padding:0 24px 60px;}
+  .stats-bar{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+    gap:12px;margin-bottom:28px;}
+  .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;
+    padding:16px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.05);}
+  .stat-card .num{font-size:28px;font-weight:700;color:var(--accent);}
+  .stat-card .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;
+    font-weight:600;margin-top:2px;}
+  .section{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    margin-bottom:28px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+  .section-header{color:#fff;padding:14px 24px;display:flex;align-items:center;gap:12px;}
+  .section-header h2{font-size:15px;font-weight:600;}
+  .epic-badge{display:inline-block;padding:3px 10px;border-radius:4px;
+    font-size:11px;font-weight:700;color:#fff;margin-right:8px;}
+  .e1{background:var(--epic1);} .e2{background:var(--epic2);}
+  .e3{background:var(--epic3);} .e4{background:var(--epic4);}
+  .e5{background:var(--epic5);}
+  .sh1{background:linear-gradient(90deg,var(--epic1),#1976d2);}
+  .sh2{background:linear-gradient(90deg,var(--epic2),#8e24aa);}
+  .sh3{background:linear-gradient(90deg,var(--epic3),#00897b);}
+  .sh4{background:linear-gradient(90deg,var(--epic4),#ef6c00);}
+  .sh5{background:linear-gradient(90deg,var(--epic5),#546e7a);}
+  .section-body{padding:24px;}
+  .us-card{border:1px solid var(--border);border-radius:8px;margin-bottom:20px;
+    overflow:hidden;}
+  .us-card-header{background:var(--code-bg);padding:12px 18px;display:flex;
+    align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border);}
+  .us-id{background:var(--primary);color:#fff;padding:4px 12px;border-radius:4px;
+    font-size:12px;font-weight:700;white-space:nowrap;}
+  .us-title{font-weight:600;font-size:13px;flex:1;}
+  .badge{padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;}
+  .must{background:#fde8e8;color:var(--must);}
+  .should{background:#fff3e0;color:var(--should);}
+  .approved{background:#e3eefa;color:var(--approved);}
+  .us-card-body{padding:16px 18px;}
+  .us-meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+    gap:8px;margin-bottom:14px;}
+  .us-meta-item{background:var(--bg);border:1px solid var(--border);border-radius:6px;
+    padding:7px 11px;}
+  .us-meta-item label{display:block;font-size:10px;font-weight:700;
+    text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+  .us-meta-item span{font-size:12px;color:var(--text);font-weight:500;}
+  .story-box{background:linear-gradient(90deg,#e3f0fb,#f4f9ff);border-left:4px solid var(--accent);
+    padding:12px 16px;border-radius:0 6px 6px 0;margin-bottom:14px;font-style:italic;
+    font-size:13px;line-height:1.7;}
+  .story-box strong{font-style:normal;color:var(--primary);}
+  h4{font-size:12px;color:var(--primary);margin:12px 0 8px;text-transform:uppercase;
+    letter-spacing:.5px;font-weight:700;}
+  ul{padding-left:18px;margin-bottom:10px;}
+  ul li{margin-bottom:5px;font-size:13px;}
+  .ac-id{color:var(--accent);font-weight:600;font-size:11px;
+    display:inline-block;min-width:130px;}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:12px;}
+  th{background:var(--primary);color:#fff;padding:9px 12px;text-align:left;font-weight:600;}
+  td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:middle;}
+  tr:nth-child(even) td{background:var(--bg);}
+  tr:hover td{background:var(--tag-bg);}
+  code{background:var(--code-bg);padding:2px 6px;border-radius:3px;
+    font-family:'Consolas','Courier New',monospace;font-size:11px;color:#c7254e;}
+  .fr-ref{background:var(--tag-bg);border:1px solid #b3d4f0;padding:2px 8px;
+    border-radius:4px;font-size:11px;font-weight:600;color:var(--accent);
+    white-space:nowrap;display:inline-block;margin:1px;}
+  footer{text-align:center;padding:24px;color:var(--muted);font-size:11px;
+    border-top:1px solid var(--border);margin-top:40px;}
+  @media(max-width:768px){header{padding:20px;}main{padding:0 12px 40px;}
+    .us-meta{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<header>
+  <h1>User Stories</h1>
+  <h2>AI Knowledge Discovery &amp; Decision Assistant (AKDDA)</h2>
+  <div class="meta-grid">
+    <span>Doc ID: UST-001</span><span>Version: 1.0</span>
+    <span>Date: 2026-07-10</span><span>Status: BASELINE</span>
+    <span>Author: Team 8</span><span>20 Stories &middot; 5 Epics</span>
+  </div>
+</header>
+<nav>
+  <a href="#overview">Overview</a>
+  <a href="#epic01">EPIC-01</a><a href="#epic02">EPIC-02</a>
+  <a href="#epic03">EPIC-03</a><a href="#epic04">EPIC-04</a>
+  <a href="#epic05">EPIC-05</a><a href="#epic06">EPIC-06</a>
+  <a href="#matrix">Matrix</a>
+</nav>
+<main>
+
+<!-- STATS -->
+<div class="stats-bar" id="overview">
+  <div class="stat-card"><div class="num">26</div><div class="lbl">Total Stories</div></div>
+  <div class="stat-card"><div class="num">17</div><div class="lbl">MUST Priority</div></div>
+  <div class="stat-card"><div class="num">9</div><div class="lbl">SHOULD Priority</div></div>
+  <div class="stat-card"><div class="num">6</div><div class="lbl">Epics</div></div>
+  <div class="stat-card"><div class="num">4</div><div class="lbl">Personas</div></div>
+  <div class="stat-card"><div class="num">18</div><div class="lbl">FR References</div></div>
+</div>
+
+<!-- PERSONAS -->
+<div class="section">
+  <div class="section-header sh5"><h2>Personas</h2></div>
+  <div class="section-body">
+    <table><thead><tr><th>Persona ID</th><th>Name</th><th>Description</th></tr></thead><tbody>
+      <tr><td><code>ACT-001</code></td><td>Business Analyst</td><td>Primary user — uploads documents, queries knowledge, reviews insights</td></tr>
+      <tr><td><code>ACT-002</code></td><td>Executive</td><td>Reviews executive summaries and makes strategic decisions</td></tr>
+      <tr><td><code>ACT-003</code></td><td>Knowledge Manager</td><td>Manages document library, tags, folders, and access controls</td></tr>
+      <tr><td><code>ACT-004</code></td><td>System Administrator</td><td>Configures platform, manages users and infrastructure</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- EPIC 01 -->
+<div class="section" id="epic01">
+  <div class="section-header sh1">
+    <span class="epic-badge e1">EPIC-01</span>
+    <h2>Document Ingestion &amp; Management</h2>
+  </div>
+  <div class="section-body">
+
+    <!-- US-001 -->
+    <div class="us-card" id="us001">
+      <div class="us-card-header">
+        <span class="us-id">US-001</span>
+        <span class="us-title">Upload Multiple Document Formats</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-01</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-001</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to upload multiple documents in various formats (PDF, DOCX, PPTX, XLSX, TXT, email) in a single batch, so that I can ingest all materials related to a strategic initiative at once without manual conversion.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-001-1</span> Select and upload multiple files simultaneously via drag-and-drop or file browser</li>
+          <li><span class="ac-id">AC-US-001-2</span> Supported formats clearly indicated; unsupported formats rejected with helpful message</li>
+          <li><span class="ac-id">AC-US-001-3</span> Upload progress bar shows individual file status</li>
+          <li><span class="ac-id">AC-US-001-4</span> Each successfully uploaded document assigned a unique Document ID</li>
+          <li><span class="ac-id">AC-US-001-5</span> Summary notification received when batch upload completes</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-002 -->
+    <div class="us-card" id="us002">
+      <div class="us-card-header">
+        <span class="us-id">US-002</span>
+        <span class="us-title">Monitor Document Processing Status</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-01</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-002</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to see the real-time processing status of each uploaded document, so that I know when documents are ready to query and can identify any failures.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-002-1</span> Document list shows status: Queued, Processing, Ready, Failed</li>
+          <li><span class="ac-id">AC-US-002-2</span> Failed documents display actionable error description</li>
+          <li><span class="ac-id">AC-US-002-3</span> In-app notification when all batch documents are ready</li>
+          <li><span class="ac-id">AC-US-002-4</span> Retry failed document without re-uploading</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-003 -->
+    <div class="us-card" id="us003">
+      <div class="us-card-header">
+        <span class="us-id">US-003</span>
+        <span class="us-title">View and Edit Extracted Metadata</span>
+        <span class="badge should">SHOULD</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-01</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-003</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to view the metadata and entities automatically extracted from each document, and correct any errors, so that the knowledge index is accurate and my search results are reliable.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-003-1</span> Document detail page displays extracted entities, topics, and auto-generated summary</li>
+          <li><span class="ac-id">AC-US-003-2</span> Edit entity values and topic tags inline</li>
+          <li><span class="ac-id">AC-US-003-3</span> Changes saved and reflected in search immediately</li>
+          <li><span class="ac-id">AC-US-003-4</span> Original AI-extracted values retained as reference</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-004 -->
+    <div class="us-card" id="us004">
+      <div class="us-card-header">
+        <span class="us-id">US-004</span>
+        <span class="us-title">Manage Document Library</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-01</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-003 Knowledge Manager</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-001</span><span class="fr-ref">FR-005</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Knowledge Manager</strong>, I want to organise, tag, and delete documents in the knowledge library, so that the index stays current, relevant, and free of outdated content.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-004-1</span> Create folders/collections to organise documents</li>
+          <li><span class="ac-id">AC-US-004-2</span> Add custom tags to any document</li>
+          <li><span class="ac-id">AC-US-004-3</span> Delete a document removes all chunks, embeddings, and metadata</li>
+          <li><span class="ac-id">AC-US-004-4</span> Confirmation dialog with document name and impact warning before deletion</li>
+          <li><span class="ac-id">AC-US-004-5</span> View index statistics: total documents, chunks, storage, last indexed date</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EPIC 02 -->
+<div class="section" id="epic02">
+  <div class="section-header sh2">
+    <span class="epic-badge e2">EPIC-02</span>
+    <h2>Natural Language Query &amp; Retrieval</h2>
+  </div>
+  <div class="section-body">
+
+    <!-- US-005 -->
+    <div class="us-card" id="us005">
+      <div class="us-card-header">
+        <span class="us-id">US-005</span>
+        <span class="us-title">Ask a Natural Language Question</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-02</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-007</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to type a question in plain English and receive a relevant, grounded answer drawn from the uploaded documents, so that I can discover knowledge without manually searching through hundreds of pages.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-005-1</span> Chat input accepts free-text questions up to 2,000 characters</li>
+          <li><span class="ac-id">AC-US-005-2</span> System returns an answer within 10 seconds</li>
+          <li><span class="ac-id">AC-US-005-3</span> Answer clearly states which documents it is based on</li>
+          <li><span class="ac-id">AC-US-005-4</span> If no relevant content found, system says so rather than guessing</li>
+          <li><span class="ac-id">AC-US-005-5</span> Enter key or Send button submits the question</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-006 -->
+    <div class="us-card" id="us006">
+      <div class="us-card-header">
+        <span class="us-id">US-006</span>
+        <span class="us-title">Ask Follow-Up Questions in Context</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-02</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-007</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to ask follow-up questions that build on previous answers in the same session, so that I can have a natural investigative conversation without restating context each time.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-006-1</span> System retains context for at least the last 10 conversation turns</li>
+          <li><span class="ac-id">AC-US-006-2</span> Pronouns and references resolved correctly from prior turns</li>
+          <li><span class="ac-id">AC-US-006-3</span> "Expand on point 3" and similar follow-ups resolved correctly</li>
+          <li><span class="ac-id">AC-US-006-4</span> New conversation option available to clear context</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-007 -->
+    <div class="us-card" id="us007">
+      <div class="us-card-header">
+        <span class="us-id">US-007</span>
+        <span class="us-title">Filter Search by Document Attributes</span>
+        <span class="badge should">SHOULD</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-02</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-006</span><span class="fr-ref">FR-007</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to scope my query to specific document types, date ranges, or topic tags, so that I get focused results from the most relevant subset of the knowledge base.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-007-1</span> Filter panel: document type, date range, author, topic tag</li>
+          <li><span class="ac-id">AC-US-007-2</span> Applied filters shown as chips above the chat</li>
+          <li><span class="ac-id">AC-US-007-3</span> Search and answer generation respect active filters</li>
+          <li><span class="ac-id">AC-US-007-4</span> Clear individual filters or all filters at once</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-008 -->
+    <div class="us-card" id="us008">
+      <div class="us-card-header">
+        <span class="us-id">US-008</span>
+        <span class="us-title">View Source Chunks for an Answer</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-02</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-006</span><span class="fr-ref">FR-008</span><span class="fr-ref">FR-011</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to see exactly which passages from which documents were used to generate an answer, so that I can verify accuracy and trace claims back to primary sources.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-008-1</span> Each answer includes numbered inline citations [1], [2], etc.</li>
+          <li><span class="ac-id">AC-US-008-2</span> Sources panel lists document name, page, and section per citation</li>
+          <li><span class="ac-id">AC-US-008-3</span> Clicking a citation opens source document at the referenced passage</li>
+          <li><span class="ac-id">AC-US-008-4</span> Each source shows its relevance/similarity score</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EPIC 03 -->
+<div class="section" id="epic03">
+  <div class="section-header sh3">
+    <span class="epic-badge e3">EPIC-03</span>
+    <h2>AI Reasoning &amp; Insight Generation</h2>
+  </div>
+  <div class="section-body">
+
+    <!-- US-009 -->
+    <div class="us-card" id="us009">
+      <div class="us-card-header">
+        <span class="us-id">US-009</span>
+        <span class="us-title">Identify Conflicting Information Across Documents</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-03</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-010</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want the system to automatically flag contradictions or conflicting statements found across different documents, so that I am aware of inconsistencies before making a decision.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-009-1</span> Conflicts highlighted with warning indicator (&#9888;)</li>
+          <li><span class="ac-id">AC-US-009-2</span> Each conflict shows both conflicting excerpts with source documents</li>
+          <li><span class="ac-id">AC-US-009-3</span> System indicates more recent or authoritative document where determinable</li>
+          <li><span class="ac-id">AC-US-009-4</span> Dedicated "Conflicts" section available in answer panel</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-010 -->
+    <div class="us-card" id="us010">
+      <div class="us-card-header">
+        <span class="us-id">US-010</span>
+        <span class="us-title">Receive Recommended Next Steps</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-03</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-010</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want the system to recommend specific next steps or decision options based on retrieved knowledge, so that I have a starting point for action rather than just information.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-010-1</span> Each applicable response includes a "Recommended Next Steps" section</li>
+          <li><span class="ac-id">AC-US-010-2</span> Each recommendation backed by a cited source document</li>
+          <li><span class="ac-id">AC-US-010-3</span> Recommendations are numbered and actionable (not vague)</li>
+          <li><span class="ac-id">AC-US-010-4</span> Click a recommendation to ask a follow-up question about it</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-011 -->
+    <div class="us-card" id="us011">
+      <div class="us-card-header">
+        <span class="us-id">US-011</span>
+        <span class="us-title">Generate a Document Summary</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-03</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-011</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to generate a concise summary of a single document or a set of documents, so that I can quickly grasp the key points without reading every page.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-011-1</span> "Summarise" trigger available from any document or query result</li>
+          <li><span class="ac-id">AC-US-011-2</span> Summary length options: Brief, Standard, Detailed</li>
+          <li><span class="ac-id">AC-US-011-3</span> Every point in the summary cites its source document and page</li>
+          <li><span class="ac-id">AC-US-011-4</span> Summary generated within 15 seconds</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-012 -->
+    <div class="us-card" id="us012">
+      <div class="us-card-header">
+        <span class="us-id">US-012</span>
+        <span class="us-title">Generate Executive Summary Report</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-03</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001, ACT-002</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-011</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to generate a one-page executive summary with key findings, conflicts identified, and recommended next steps, so that I can present concise insights to leadership without manual writing.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-012-1</span> "Executive Summary" button generates a structured one-page report</li>
+          <li><span class="ac-id">AC-US-012-2</span> Report contains: Overview, Key Findings, Conflicts, Recommended Next Steps, Source References</li>
+          <li><span class="ac-id">AC-US-012-3</span> Exportable as PDF and DOCX</li>
+          <li><span class="ac-id">AC-US-012-4</span> Report includes generation timestamp and document scope</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-013 -->
+    <div class="us-card" id="us013">
+      <div class="us-card-header">
+        <span class="us-id">US-013</span>
+        <span class="us-title">Export Summary with Citations</span>
+        <span class="badge should">SHOULD</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-03</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-011</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to export any AI-generated summary as a PDF or DOCX with citations intact, so that I can share findings with stakeholders in a professional format.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-013-1</span> Export options (PDF, DOCX) available on every summary view</li>
+          <li><span class="ac-id">AC-US-013-2</span> Exported document includes all inline citations and a bibliography</li>
+          <li><span class="ac-id">AC-US-013-3</span> Exported document retains structure: headings, bullets, sections</li>
+          <li><span class="ac-id">AC-US-013-4</span> Default filename: <code>AKDDA_Summary_YYYYMMDD.pdf</code></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EPIC 04 -->
+<div class="section" id="epic04">
+  <div class="section-header sh4">
+    <span class="epic-badge e4">EPIC-04</span>
+    <h2>Human Review &amp; Decision Support</h2>
+  </div>
+  <div class="section-body">
+
+    <!-- US-014 -->
+    <div class="us-card" id="us014">
+      <div class="us-card-header">
+        <span class="us-id">US-014</span>
+        <span class="us-title">Review and Validate AI Insights</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-04</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-012</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to annotate AI-generated insights with my own comments and flag items that need further review, so that I can layer my judgment on top of the AI output.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-014-1</span> Add inline annotations to any sentence or finding</li>
+          <li><span class="ac-id">AC-US-014-2</span> Flag any insight as "Needs Clarification"</li>
+          <li><span class="ac-id">AC-US-014-3</span> Annotations saved per user and session</li>
+          <li><span class="ac-id">AC-US-014-4</span> Annotations included in exported reports</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-015 -->
+    <div class="us-card" id="us015">
+      <div class="us-card-header">
+        <span class="us-id">US-015</span>
+        <span class="us-title">Accept or Reject Recommendations</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-04</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001, ACT-002</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-012</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to formally accept, reject, or defer each AI recommendation and record my reasoning, so that there is an auditable record of how decisions were reached.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-015-1</span> Recommendation action buttons: Accept / Reject / Defer / Needs Clarification</li>
+          <li><span class="ac-id">AC-US-015-2</span> Selecting an action prompts for optional free-text rationale</li>
+          <li><span class="ac-id">AC-US-015-3</span> Decision, rationale, user, and timestamp stored in audit trail</li>
+          <li><span class="ac-id">AC-US-015-4</span> Decision status visible alongside each recommendation in UI</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-016 -->
+    <div class="us-card" id="us016">
+      <div class="us-card-header">
+        <span class="us-id">US-016</span>
+        <span class="us-title">Share Decision Report</span>
+        <span class="badge should">SHOULD</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-04</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-012</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to share a decision report containing the AI summary, my annotations, and recorded decisions with colleagues via email or a shareable link, so that stakeholders stay informed.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-016-1</span> "Share" button generates a secure, time-limited link (default 7 days)</li>
+          <li><span class="ac-id">AC-US-016-2</span> Share via email by entering recipient addresses</li>
+          <li><span class="ac-id">AC-US-016-3</span> Shared reports are read-only for recipients</li>
+          <li><span class="ac-id">AC-US-016-4</span> Revoke a shared link at any time</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-017 -->
+    <div class="us-card" id="us017">
+      <div class="us-card-header">
+        <span class="us-id">US-017</span>
+        <span class="us-title">Executive Review of Decision Insights</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-04</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-002 Executive</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-012</span><span class="fr-ref">FR-011</span></span></div>
+        </div>
+        <div class="story-box">As an <strong>Executive</strong>, I want to receive a clean, one-page briefing with key findings, conflicts, and recommended actions, so that I can make an informed decision in minutes rather than hours.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-017-1</span> Executive view shows only Executive Summary — no raw chat interface</li>
+          <li><span class="ac-id">AC-US-017-2</span> Briefing fits on a single screen / printed page</li>
+          <li><span class="ac-id">AC-US-017-3</span> Click any cited source to view original passage</li>
+          <li><span class="ac-id">AC-US-017-4</span> Approve or note a decision directly from the executive view</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EPIC 05 -->
+<div class="section" id="epic05">
+  <div class="section-header sh5">
+    <span class="epic-badge e5">EPIC-05</span>
+    <h2>Administration &amp; Security</h2>
+  </div>
+  <div class="section-body">
+
+    <!-- US-018 -->
+    <div class="us-card" id="us018">
+      <div class="us-card-header">
+        <span class="us-id">US-018</span>
+        <span class="us-title">Manage Users and Roles</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-05</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-004 System Administrator</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-013</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>System Administrator</strong>, I want to create, update, and deactivate user accounts and assign roles, so that access is appropriately governed.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-018-1</span> Admin panel lists all users with roles and last login</li>
+          <li><span class="ac-id">AC-US-018-2</span> Create new user, assign role, and send invite email</li>
+          <li><span class="ac-id">AC-US-018-3</span> Change user role or deactivate account</li>
+          <li><span class="ac-id">AC-US-018-4</span> Deactivated users cannot log in; active sessions terminated</li>
+          <li><span class="ac-id">AC-US-018-5</span> Role permission matrix visible and documented in UI</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-019 -->
+    <div class="us-card" id="us019">
+      <div class="us-card-header">
+        <span class="us-id">US-019</span>
+        <span class="us-title">Configure LLM and Embedding Models</span>
+        <span class="badge should">SHOULD</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-05</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-004 System Administrator</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-009</span><span class="fr-ref">FR-004</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>System Administrator</strong>, I want to configure which LLM and embedding models the platform uses, so that the organisation can control cost, performance, and data residency.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-019-1</span> Settings panel lists available LLM and embedding model options</li>
+          <li><span class="ac-id">AC-US-019-2</span> LLM change takes effect immediately for new queries</li>
+          <li><span class="ac-id">AC-US-019-3</span> Embedding model change triggers re-indexing job with status indicator</li>
+          <li><span class="ac-id">AC-US-019-4</span> API keys stored encrypted and never exposed in UI</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- US-020 -->
+    <div class="us-card" id="us020">
+      <div class="us-card-header">
+        <span class="us-id">US-020</span>
+        <span class="us-title">View and Export Audit Logs</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-05</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-004 System Administrator</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-014</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>System Administrator</strong>, I want to search, filter, and export the audit log of all user actions, so that I can support compliance reviews and security investigations.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-020-1</span> Audit log shows: timestamp, user, action type, resource, outcome</li>
+          <li><span class="ac-id">AC-US-020-2</span> Filter by date range, user, and action type</li>
+          <li><span class="ac-id">AC-US-020-3</span> Export filtered log as CSV</li>
+          <li><span class="ac-id">AC-US-020-4</span> Logs retained minimum 12 months</li>
+          <li><span class="ac-id">AC-US-020-5</span> Audit log is read-only — no admin can modify or delete entries</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- EPIC 06 -->
+<div class="section" id="epic06">
+  <div class="section-header" style="background:linear-gradient(90deg,#4a148c,#6a1b9a)">
+    <span class="epic-badge" style="background:#7b1fa2;font-size:10px">EPIC-06</span>
+    <h2>Workspace &amp; Collaboration Management</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="us-card" id="us021">
+      <div class="us-card-header"><span class="us-id">US-021</span><span class="us-title">Create and Manage Workspaces</span><span class="badge must">MUST</span><span class="badge approved">APPROVED</span></div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-06</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-003 Knowledge Manager</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-015</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Knowledge Manager</strong>, I want to create and manage workspaces for different teams or strategic initiatives, so that document collections and decisions are kept isolated and relevant for each group.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-021-1</span> Create a new workspace with a name and description</li>
+          <li><span class="ac-id">AC-US-021-2</span> Each workspace assigned a unique Workspace ID (<code>WS-XXXXX</code>)</li>
+          <li><span class="ac-id">AC-US-021-3</span> Rename, archive, or request deletion of a workspace</li>
+          <li><span class="ac-id">AC-US-021-4</span> Assign users to a workspace with specific roles</li>
+          <li><span class="ac-id">AC-US-021-5</span> Workspace statistics (documents, storage, active users) visible on dashboard</li>
+          <li><span class="ac-id">AC-US-021-6</span> Archived workspaces are read-only but remain accessible for historical queries</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="us-card" id="us022">
+      <div class="us-card-header"><span class="us-id">US-022</span><span class="us-title">Switch Between Workspaces</span><span class="badge must">MUST</span><span class="badge approved">APPROVED</span></div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-06</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-015</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to switch between workspaces I am assigned to without logging out, so that I can work on multiple initiatives efficiently in a single session.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-022-1</span> Workspace switcher accessible from the navigation header at all times</li>
+          <li><span class="ac-id">AC-US-022-2</span> Switching reloads document library and query context for selected workspace</li>
+          <li><span class="ac-id">AC-US-022-3</span> Conversation history and filters reset when switching workspaces</li>
+          <li><span class="ac-id">AC-US-022-4</span> Cannot see or access workspaces I am not assigned to</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="us-card" id="us023">
+      <div class="us-card-header"><span class="us-id">US-023</span><span class="us-title">View and Manage Document Versions</span><span class="badge should">SHOULD</span><span class="badge approved">APPROVED</span></div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-06</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001, ACT-003</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-016</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to see the version history of a document and choose which version to query against, so that I can track how source material has changed over time.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-023-1</span> Document detail page shows version history: version number, upload date, uploader</li>
+          <li><span class="ac-id">AC-US-023-2</span> Select a prior version to view its content and metadata</li>
+          <li><span class="ac-id">AC-US-023-3</span> Active version clearly indicated (e.g., "v3 — Active")</li>
+          <li><span class="ac-id">AC-US-023-4</span> Switch active query version (Knowledge Manager role required)</li>
+          <li><span class="ac-id">AC-US-023-5</span> Diff summary between any two versions shows section-level changes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="us-card" id="us024">
+      <div class="us-card-header"><span class="us-id">US-024</span><span class="us-title">Explore Related Knowledge</span><span class="badge should">SHOULD</span><span class="badge approved">APPROVED</span></div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-06</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001 Business Analyst</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-017</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want the system to show me related knowledge sections and entity connections after each answer, so that I can discover relevant information I might not have thought to ask about directly.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-024-1</span> "Related Knowledge" panel shows up to 5 related sections with relevance scores</li>
+          <li><span class="ac-id">AC-US-024-2</span> Each item shows document name, section heading, and relevance score</li>
+          <li><span class="ac-id">AC-US-024-3</span> Clicking a related item generates a cited section summary</li>
+          <li><span class="ac-id">AC-US-024-4</span> Knowledge graph shows entity connections across documents</li>
+          <li><span class="ac-id">AC-US-024-5</span> Pin related items to current session for later reference</li>
+          <li><span class="ac-id">AC-US-024-6</span> System highlights when the same entity appears across multiple documents</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="us-card" id="us025">
+      <div class="us-card-header"><span class="us-id">US-025</span><span class="us-title">Configure Notification Preferences</span><span class="badge should">SHOULD</span><span class="badge approved">APPROVED</span></div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-06</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-001, ACT-003</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-018</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Business Analyst</strong>, I want to configure which events trigger in-app or email notifications, so that I stay informed about relevant activity without being overwhelmed by irrelevant alerts.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-025-1</span> Notification settings page lists all types with toggles: In-App / Email / Off</li>
+          <li><span class="ac-id">AC-US-025-2</span> Types: document processing complete, conflict detected, report shared, workspace digest</li>
+          <li><span class="ac-id">AC-US-025-3</span> Changes take effect immediately</li>
+          <li><span class="ac-id">AC-US-025-4</span> Test notification sent when saving preferences</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="us-card" id="us026">
+      <div class="us-card-header"><span class="us-id">US-026</span><span class="us-title">Receive Workspace Activity Alerts</span><span class="badge should">SHOULD</span><span class="badge approved">APPROVED</span></div>
+      <div class="us-card-body">
+        <div class="us-meta">
+          <div class="us-meta-item"><label>Epic</label><span>EPIC-06</span></div>
+          <div class="us-meta-item"><label>Actor</label><span>ACT-003 Knowledge Manager</span></div>
+          <div class="us-meta-item"><label>FR Reference</label><span><span class="fr-ref">FR-018</span></span></div>
+        </div>
+        <div class="story-box">As a <strong>Knowledge Manager</strong>, I want to receive a weekly activity digest for each workspace I manage, so that I can monitor usage and keep the knowledge base healthy without manual checking.</div>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-US-026-1</span> Weekly digest sent every Monday: documents added/deleted, queries run, conflicts detected, decisions recorded</li>
+          <li><span class="ac-id">AC-US-026-2</span> Digest scoped per workspace, sent separately per managed workspace</li>
+          <li><span class="ac-id">AC-US-026-3</span> Opt out per workspace from notification preferences</li>
+          <li><span class="ac-id">AC-US-026-4</span> In-app version of digest available from workspace dashboard</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUMMARY MATRIX -->
+<div class="section" id="matrix">
+  <div class="section-header sh5"><h2>User Stories Summary Matrix (v1.1 — 26 Stories)</h2></div>
+  <div class="section-body">
+    <table>
+      <thead><tr><th>US ID</th><th>Story Title</th><th>Epic</th><th>Actor(s)</th><th>FR Ref</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#us001">US-001</a></td><td>Upload Multiple Document Formats</td><td><span class="epic-badge e1" style="font-size:10px">EPIC-01</span></td><td>ACT-001</td><td><span class="fr-ref">FR-001</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us002">US-002</a></td><td>Monitor Document Processing Status</td><td><span class="epic-badge e1" style="font-size:10px">EPIC-01</span></td><td>ACT-001</td><td><span class="fr-ref">FR-002</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us003">US-003</a></td><td>View and Edit Extracted Metadata</td><td><span class="epic-badge e1" style="font-size:10px">EPIC-01</span></td><td>ACT-001</td><td><span class="fr-ref">FR-003</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us004">US-004</a></td><td>Manage Document Library</td><td><span class="epic-badge e1" style="font-size:10px">EPIC-01</span></td><td>ACT-003</td><td><span class="fr-ref">FR-001</span><span class="fr-ref">FR-005</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us005">US-005</a></td><td>Ask a Natural Language Question</td><td><span class="epic-badge e2" style="font-size:10px">EPIC-02</span></td><td>ACT-001</td><td><span class="fr-ref">FR-007</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us006">US-006</a></td><td>Ask Follow-Up Questions in Context</td><td><span class="epic-badge e2" style="font-size:10px">EPIC-02</span></td><td>ACT-001</td><td><span class="fr-ref">FR-007</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us007">US-007</a></td><td>Filter Search by Document Attributes</td><td><span class="epic-badge e2" style="font-size:10px">EPIC-02</span></td><td>ACT-001</td><td><span class="fr-ref">FR-006</span><span class="fr-ref">FR-007</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us008">US-008</a></td><td>View Source Chunks for an Answer</td><td><span class="epic-badge e2" style="font-size:10px">EPIC-02</span></td><td>ACT-001</td><td><span class="fr-ref">FR-006</span><span class="fr-ref">FR-008</span><span class="fr-ref">FR-011</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us009">US-009</a></td><td>Identify Conflicting Information</td><td><span class="epic-badge e3" style="font-size:10px">EPIC-03</span></td><td>ACT-001</td><td><span class="fr-ref">FR-010</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us010">US-010</a></td><td>Receive Recommended Next Steps</td><td><span class="epic-badge e3" style="font-size:10px">EPIC-03</span></td><td>ACT-001</td><td><span class="fr-ref">FR-010</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us011">US-011</a></td><td>Generate a Document Summary</td><td><span class="epic-badge e3" style="font-size:10px">EPIC-03</span></td><td>ACT-001</td><td><span class="fr-ref">FR-011</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us012">US-012</a></td><td>Generate Executive Summary Report</td><td><span class="epic-badge e3" style="font-size:10px">EPIC-03</span></td><td>ACT-001, ACT-002</td><td><span class="fr-ref">FR-011</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us013">US-013</a></td><td>Export Summary with Citations</td><td><span class="epic-badge e3" style="font-size:10px">EPIC-03</span></td><td>ACT-001</td><td><span class="fr-ref">FR-011</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us014">US-014</a></td><td>Review and Validate AI Insights</td><td><span class="epic-badge e4" style="font-size:10px">EPIC-04</span></td><td>ACT-001</td><td><span class="fr-ref">FR-012</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us015">US-015</a></td><td>Accept or Reject Recommendations</td><td><span class="epic-badge e4" style="font-size:10px">EPIC-04</span></td><td>ACT-001, ACT-002</td><td><span class="fr-ref">FR-012</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us016">US-016</a></td><td>Share Decision Report</td><td><span class="epic-badge e4" style="font-size:10px">EPIC-04</span></td><td>ACT-001</td><td><span class="fr-ref">FR-012</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us017">US-017</a></td><td>Executive Review of Decision Insights</td><td><span class="epic-badge e4" style="font-size:10px">EPIC-04</span></td><td>ACT-002</td><td><span class="fr-ref">FR-012</span><span class="fr-ref">FR-011</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us018">US-018</a></td><td>Manage Users and Roles</td><td><span class="epic-badge e5" style="font-size:10px">EPIC-05</span></td><td>ACT-004</td><td><span class="fr-ref">FR-013</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us019">US-019</a></td><td>Configure LLM and Embedding Models</td><td><span class="epic-badge e5" style="font-size:10px">EPIC-05</span></td><td>ACT-004</td><td><span class="fr-ref">FR-009</span><span class="fr-ref">FR-004</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us020">US-020</a></td><td>View and Export Audit Logs</td><td><span class="epic-badge e5" style="font-size:10px">EPIC-05</span></td><td>ACT-004</td><td><span class="fr-ref">FR-014</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us021">US-021</a></td><td>Create and Manage Workspaces</td><td><span class="epic-badge" style="background:#7b1fa2;font-size:10px">EPIC-06</span></td><td>ACT-003</td><td><span class="fr-ref">FR-015</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us022">US-022</a></td><td>Switch Between Workspaces</td><td><span class="epic-badge" style="background:#7b1fa2;font-size:10px">EPIC-06</span></td><td>ACT-001</td><td><span class="fr-ref">FR-015</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us023">US-023</a></td><td>View and Manage Document Versions</td><td><span class="epic-badge" style="background:#7b1fa2;font-size:10px">EPIC-06</span></td><td>ACT-001, ACT-003</td><td><span class="fr-ref">FR-016</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us024">US-024</a></td><td>Explore Related Knowledge</td><td><span class="epic-badge" style="background:#7b1fa2;font-size:10px">EPIC-06</span></td><td>ACT-001</td><td><span class="fr-ref">FR-017</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us025">US-025</a></td><td>Configure Notification Preferences</td><td><span class="epic-badge" style="background:#7b1fa2;font-size:10px">EPIC-06</span></td><td>ACT-001, ACT-003</td><td><span class="fr-ref">FR-018</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us026">US-026</a></td><td>Receive Workspace Activity Alerts</td><td><span class="epic-badge" style="background:#7b1fa2;font-size:10px">EPIC-06</span></td><td>ACT-003</td><td><span class="fr-ref">FR-018</span></td><td><span class="badge should">SHOULD</span></td></tr>
+      </tbody>
+    </table>
+    <table style="margin-top:16px">
+      <thead><tr><th>Epic</th><th>Name</th><th>Stories</th><th>MUST</th><th>SHOULD</th></tr></thead>
+      <tbody>
+        <tr><td><span class="epic-badge e1" style="font-size:10px">EPIC-01</span></td><td>Document Ingestion &amp; Management</td><td>4</td><td>3</td><td>1</td></tr>
+        <tr><td><span class="epic-badge e2" style="font-size:10px">EPIC-02</span></td><td>Natural Language Query &amp; Retrieval</td><td>4</td><td>3</td><td>1</td></tr>
+        <tr><td><span class="epic-badge e3" style="font-size:10px">EPIC-03</span></td><td>AI Reasoning &amp; Insight Generation</td><td>5</td><td>4</td><td>1</td></tr>
+        <tr><td><span class="epic-badge e4" style="font-size:10px">EPIC-04</span></td><td>Human Review &amp; Decision Support</td><td>4</td><td>3</td><td>1</td></tr>
+        <tr><td><span class="epic-badge e5" style="font-size:10px">EPIC-05</span></td><td>Administration &amp; Security</td><td>3</td><td>2</td><td>1</td></tr>
+        <tr><td><span class="epic-badge" style="background:#7b1fa2;font-size:10px">EPIC-06</span></td><td>Workspace &amp; Collaboration Management</td><td>6</td><td>2</td><td>4</td></tr>
+        <tr style="font-weight:700"><td colspan="2">Total</td><td>26</td><td>17</td><td>9</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+<footer>
+  <p>AI Knowledge Discovery &amp; Decision Assistant &mdash; UST-001 v1.1 &mdash; Team 8 &mdash; 2026-07-10</p>
+  <p style="margin-top:4px">All US IDs and FR references are stable for the Traceability Matrix. Gap analysis: 10 gaps resolved.</p>
+</footer>
+</body>
+</html>
+  <div class="section-body">
+    <table>
+      <thead>
+        <tr><th>US ID</th><th>Story Title</th><th>Epic</th><th>Actor(s)</th><th>FR Ref</th><th>Priority</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="#us001">US-001</a></td><td>Upload Multiple Document Formats</td><td><span class="epic-badge e1" style="font-size:10px">EPIC-01</span></td><td>ACT-001</td><td><span class="fr-ref">FR-001</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us002">US-002</a></td><td>Monitor Document Processing Status</td><td><span class="epic-badge e1" style="font-size:10px">EPIC-01</span></td><td>ACT-001</td><td><span class="fr-ref">FR-002</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us003">US-003</a></td><td>View and Edit Extracted Metadata</td><td><span class="epic-badge e1" style="font-size:10px">EPIC-01</span></td><td>ACT-001</td><td><span class="fr-ref">FR-003</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us004">US-004</a></td><td>Manage Document Library</td><td><span class="epic-badge e1" style="font-size:10px">EPIC-01</span></td><td>ACT-003</td><td><span class="fr-ref">FR-001</span><span class="fr-ref">FR-005</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us005">US-005</a></td><td>Ask a Natural Language Question</td><td><span class="epic-badge e2" style="font-size:10px">EPIC-02</span></td><td>ACT-001</td><td><span class="fr-ref">FR-007</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us006">US-006</a></td><td>Ask Follow-Up Questions in Context</td><td><span class="epic-badge e2" style="font-size:10px">EPIC-02</span></td><td>ACT-001</td><td><span class="fr-ref">FR-007</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us007">US-007</a></td><td>Filter Search by Document Attributes</td><td><span class="epic-badge e2" style="font-size:10px">EPIC-02</span></td><td>ACT-001</td><td><span class="fr-ref">FR-006</span><span class="fr-ref">FR-007</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us008">US-008</a></td><td>View Source Chunks for an Answer</td><td><span class="epic-badge e2" style="font-size:10px">EPIC-02</span></td><td>ACT-001</td><td><span class="fr-ref">FR-006</span><span class="fr-ref">FR-008</span><span class="fr-ref">FR-011</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us009">US-009</a></td><td>Identify Conflicting Information</td><td><span class="epic-badge e3" style="font-size:10px">EPIC-03</span></td><td>ACT-001</td><td><span class="fr-ref">FR-010</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us010">US-010</a></td><td>Receive Recommended Next Steps</td><td><span class="epic-badge e3" style="font-size:10px">EPIC-03</span></td><td>ACT-001</td><td><span class="fr-ref">FR-010</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us011">US-011</a></td><td>Generate a Document Summary</td><td><span class="epic-badge e3" style="font-size:10px">EPIC-03</span></td><td>ACT-001</td><td><span class="fr-ref">FR-011</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us012">US-012</a></td><td>Generate Executive Summary Report</td><td><span class="epic-badge e3" style="font-size:10px">EPIC-03</span></td><td>ACT-001, ACT-002</td><td><span class="fr-ref">FR-011</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us013">US-013</a></td><td>Export Summary with Citations</td><td><span class="epic-badge e3" style="font-size:10px">EPIC-03</span></td><td>ACT-001</td><td><span class="fr-ref">FR-011</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us014">US-014</a></td><td>Review and Validate AI Insights</td><td><span class="epic-badge e4" style="font-size:10px">EPIC-04</span></td><td>ACT-001</td><td><span class="fr-ref">FR-012</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us015">US-015</a></td><td>Accept or Reject Recommendations</td><td><span class="epic-badge e4" style="font-size:10px">EPIC-04</span></td><td>ACT-001, ACT-002</td><td><span class="fr-ref">FR-012</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us016">US-016</a></td><td>Share Decision Report</td><td><span class="epic-badge e4" style="font-size:10px">EPIC-04</span></td><td>ACT-001</td><td><span class="fr-ref">FR-012</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us017">US-017</a></td><td>Executive Review of Decision Insights</td><td><span class="epic-badge e4" style="font-size:10px">EPIC-04</span></td><td>ACT-002</td><td><span class="fr-ref">FR-012</span><span class="fr-ref">FR-011</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us018">US-018</a></td><td>Manage Users and Roles</td><td><span class="epic-badge e5" style="font-size:10px">EPIC-05</span></td><td>ACT-004</td><td><span class="fr-ref">FR-013</span></td><td><span class="badge must">MUST</span></td></tr>
+        <tr><td><a href="#us019">US-019</a></td><td>Configure LLM and Embedding Models</td><td><span class="epic-badge e5" style="font-size:10px">EPIC-05</span></td><td>ACT-004</td><td><span class="fr-ref">FR-009</span><span class="fr-ref">FR-004</span></td><td><span class="badge should">SHOULD</span></td></tr>
+        <tr><td><a href="#us020">US-020</a></td><td>View and Export Audit Logs</td><td><span class="epic-badge e5" style="font-size:10px">EPIC-05</span></td><td>ACT-004</td><td><span class="fr-ref">FR-014</span></td><td><span class="badge must">MUST</span></td></tr>
+      </tbody>
+    </table>
+    <table style="margin-top:16px">
+      <thead><tr><th>Epic</th><th>Name</th><th>Stories</th><th>MUST</th><th>SHOULD</th></tr></thead>
+      <tbody>
+        <tr><td><span class="epic-badge e1" style="font-size:10px">EPIC-01</span></td><td>Document Ingestion &amp; Management</td><td>4</td><td>3</td><td>1</td></tr>
+        <tr><td><span class="epic-badge e2" style="font-size:10px">EPIC-02</span></td><td>Natural Language Query &amp; Retrieval</td><td>4</td><td>3</td><td>1</td></tr>
+
+

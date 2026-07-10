@@ -1,0 +1,67 @@
+Table users {
+  user_id uuid [pk]
+  email varchar
+  display_name varchar
+  auth_provider varchar
+  created_at timestamp
+}
+
+Table documents {
+  document_id uuid [pk]
+  user_id uuid [ref: > users.user_id]
+  file_name varchar
+  file_type varchar
+  file_path varchar
+  status varchar
+  upload_time timestamp
+  summary_text text
+  metadata_json json
+}
+
+Table document_chunks {
+  chunk_id uuid [pk]
+  document_id uuid [ref: > documents.document_id]
+  chunk_index int
+  chunk_text text
+  page_ref varchar
+  embedding_ref text
+  created_at timestamp
+}
+
+Table document_entities {
+  entity_id uuid [pk]
+  document_id uuid [ref: > documents.document_id]
+  entity_type varchar
+  entity_value varchar
+  confidence_score numeric
+}
+
+Table document_topics {
+  topic_id uuid [pk]
+  document_id uuid [ref: > documents.document_id]
+  topic_name varchar
+  topic_score numeric
+}
+
+Table chat_sessions {
+  session_id uuid [pk]
+  user_id uuid [ref: > users.user_id]
+  session_name varchar
+  created_at timestamp
+}
+
+Table chat_messages {
+  message_id uuid [pk]
+  session_id uuid [ref: > chat_sessions.session_id]
+  role varchar
+  message_text text
+  created_at timestamp
+}
+
+Table retrieval_sources {
+  source_id uuid [pk]
+  message_id uuid [ref: > chat_messages.message_id]
+  chunk_id uuid [ref: > document_chunks.chunk_id]
+  citation_text text
+  similarity_score numeric
+}

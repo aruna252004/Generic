@@ -1,0 +1,42 @@
+Prompt History
+==============
+
+Date: 2026-07-10
+
+1. Analyse the workspace code and resume the build.
+2. Inspect the `project/` Vite app for any likely production-build blockers or obvious TypeScript/runtime issues that could surface after dependencies are installed. Focus on the build entry points, imports, and any suspicious code paths; return only concise findings with file paths and whether they look blocking or non-blocking. Thoroughness: quick.
+3. use the below command before running the npm   npm config set strict-ssl false
+4. start with backend side of the workspace
+5. start implementing the backend endpoints
+6. Continue
+7. Proceed with all the steps
+8. what is the next logical step
+9. For this step do you need a local installation of vector DB and sqllite ?
+10. Proceed with the step but always ensure we are aligning with the functional/user stories and architecture / design
+11. Save the prompt used so far in prompt_history.txt
+12. save the session summary as well
+13. STart with the next steps on below order   1. Add metadata editing and document detail endpoints to cover US-003. 2. Improve the parser coverage for richer file types like DOCX/PPTX/XLSX beyond the current baseline extraction. 3. Start the review/authoring flow for conflict and recommendation outputs so the insight layer becomes less heuristic.
+14. Proceed with step 1 and 3, skip step 2 as it can be done later as enhancement
+15. Now, let's review what is still pending to run as an application. Scope is available in the functional requirements. I only have 45 mins only to complete this task
+16. yes, let's ensure we have a working MVP with all the agents working...
+17. let's do the smoke pass
+18. 1. Clean up the remaining local-storage document artifacts so edit/save works everywhere. 2. Tighten the smoke data so the UI only surfaces backend-native documents. 3. Add a small regression test for the sample-documents end-to-end path.  also save the smoke test results in smoke_test_results.csv
+19. On the chat agent, its only showing the document references but its not using the LLM. Referthe testing.py on the LLM integration
+20. should i restart and validate in browser since i am getting the same short answer
+21. restart the backend service
+22. I tried to upload sales_report.csv and tried the chat agent, but it was not able to find the data. Is the document getting saved properly ?
+23. yes check. Also file size is showing as 0 B please check as well
+24. Clean up the old or duplicate files
+25. restart the front end and back end
+26. I want to run this code in a different host. package this project in a zip format so that i can run without any issues
+27. Can you generate the Functional Test Scripts in CSV that includes the below   Coverage of positive, negative, boundary, exception, workflow, security, and AI-output validation scenarios.
+28. yes proceed
+29. Save the prompt history in prompt_history.txt
+30. Now Generate the Traceability Matrix in CSV  ## TRACEABILITY MATRIX (CSV format) 15+ rows mapping requirements to code. Header: RequirementID,RequirementTitle,UserStory,Module,SpecID,DatabaseTables,CodeModules,APIEndpoints,TestCaseIDs,AIPromptUsed,AIOutputType,DemoEvidence Infer requirements from what the code does. Use MY ACTUAL table names, file paths, endpoints. Every requirement must have at least one test case.
+31. sort by modules
+32. on the Traceability Matrix, does it cover both frontend and backend as well ?
+33. yes include frontend as well
+34. the Traceablity matrix should map to functional_requirement and user_stories
+35. use the EPIC numbers from the funtional requirements as RequirementID and map it accordingly
+36. sort by EPIC ID
+37. Update my prompt_history with all my previous prompts

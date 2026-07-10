@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Design — AI Knowledge Discovery & Decision Assistant</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin:0; background:#f4f7fb; color:#10233f; line-height:1.6; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .hero { background: linear-gradient(135deg, #0b2d4f, #1763b8); color:white; padding:28px; border-radius:16px; }
+    .card { background:white; border-radius:14px; padding:20px; margin:20px 0; box-shadow:0 6px 18px rgba(0,0,0,.06); }
+    h1,h2,h3 { margin-top:0; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; }
+    th, td { padding:10px; border:1px solid #dfe8f1; text-align:left; vertical-align:top; }
+    th { background:#eef6ff; }
+    .pill { display:inline-block; padding:4px 8px; border-radius:999px; background:#e6f3ff; color:#0d5aa7; font-size:12px; font-weight:700; margin-bottom:8px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+    .box { background:#f8fbff; border:1px solid #dce8f4; border-radius:10px; padding:14px; }
+    ul { margin:6px 0 0 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>Database Design</h1>
+      <p><strong>Project:</strong> AI Knowledge Discovery & Decision Assistant</p>
+      <p><strong>Database:</strong> SQLite for relational data and Chroma for semantic search</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Design Goals</h2>
+      <ul>
+        <li>Store users, uploaded documents, processing metadata, extracted entities, and chat sessions.</li>
+        <li>Support semantic search through vector embeddings stored in Chroma.</li>
+        <li>Maintain auditability for document processing and user interactions.</li>
+        <li>Support multi-document analysis, citation, and retrieval.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Logical Data Model</h2>
+      <div class="grid">
+        <div class="box">
+          <h3>Core Entities</h3>
+          <ul>
+            <li>users</li>
+            <li>documents</li>
+            <li>document_chunks</li>
+            <li>document_entities</li>
+            <li>document_topics</li>
+            <li>chat_sessions</li>
+            <li>chat_messages</li>
+            <li>retrieval_sources</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Relationships</h3>
+          <ul>
+            <li>One user can upload many documents.</li>
+            <li>One document has many chunks, entities, and topics.</li>
+            <li>One chat session contains many messages.</li>
+            <li>One message can reference many retrieval sources.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Core Tables</h2>
+
+      <h3>3.1 users</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Type</th>
+            <th>Constraints</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>user_id</td><td>UUID</td><td>PK</td><td>Unique user identifier</td></tr>
+          <tr><td>email</td><td>VARCHAR(255)</td><td>UNIQUE, NOT NULL</td><td>Authenticated email</td></tr>
+          <tr><td>display_name</td><td>VARCHAR(200)</td><td></td><td>User display name</td></tr>
+          <tr><td>auth_provider</td><td>VARCHAR(50)</td><td>NOT NULL</td><td>Google or GitHub</td></tr>
+          <tr><td>created_at</td><td>TIMESTAMP</td><td>NOT NULL</td><td>Account creation time</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.2 documents</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Type</th>
+            <th>Constraints</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>document_id</td><td>UUID</td><td>PK</td><td>Unique document ID</td></tr>
+          <tr><td>user_id</td><td>UUID</td><td>FK → users.user_id</td><td>Owner of the document</td></tr>
+          <tr><td>file_name</td><td>VARCHAR(500)</td><td>NOT NULL</td><td>Original file name</td></tr>
+          <tr><td>file_type</td><td>VARCHAR(50)</td><td></td><td>pdf, docx, txt, etc.</td></tr>
+          <tr><td>file_path</td><td>TEXT</td><td></td><td>Local storage path</td></tr>
+          <tr><td>status</td><td>VARCHAR(30)</td><td>NOT NULL</td><td>Queued, Processing, Ready, Failed</td></tr>
+          <tr><td>upload_time</td><td>TIMESTAMP</td><td>NOT NULL</td><td>Upload timestamp</td></tr>
+          <tr><td>summary_text</td><td>TEXT</td><td></td><td>Auto-generated summary</td></tr>
+          <tr><td>metadata_json</td><td>JSON</td><td></td><td>Document metadata</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.3 document_chunks</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Type</th>
+            <th>Constraints</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>chunk_id</td><td>UUID</td><td>PK</td><td>Unique chunk ID</td></tr>
+          <tr><td>document_id</td><td>UUID</td><td>FK → documents.document_id</td><td>Parent document</td></tr>
+          <tr><td>chunk_index</td><td>INTEGER</td><td>NOT NULL</td><td>Order within document</td></tr>
+          <tr><td>chunk_text</td><td>TEXT</td><td>NOT NULL</td><td>Chunk content</td></tr>
+          <tr><td>page_ref</td><td>VARCHAR(100)</td><td></td><td>Page or section reference</td></tr>
+          <tr><td>embedding_ref</td><td>TEXT</td><td></td><td>Reference to the vector record stored in Chroma</td></tr>
+          <tr><td>created_at</td><td>TIMESTAMP</td><td>NOT NULL</td><td>Chunk creation time</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.4 document_entities</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Type</th>
+            <th>Constraints</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>entity_id</td><td>UUID</td><td>PK</td><td>Unique entity ID</td></tr>
+          <tr><td>document_id</td><td>UUID</td><td>FK → documents.document_id</td><td>Related document</td></tr>
+          <tr><td>entity_type</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Person, Organization, Date, etc.</td></tr>
+          <tr><td>entity_value</td><td>VARCHAR(500)</td><td>NOT NULL</td><td>Extracted entity value</td></tr>
+          <tr><td>confidence_score</td><td>NUMERIC(5,4)</td><td></td><td>Extraction confidence</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.5 document_topics</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Type</th>
+            <th>Constraints</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>topic_id</td><td>UUID</td><td>PK</td><td>Unique topic ID</td></tr>
+          <tr><td>document_id</td><td>UUID</td><td>FK → documents.document_id</td><td>Related document</td></tr>
+          <tr><td>topic_name</td><td>VARCHAR(200)</td><td>NOT NULL</td><td>Topic label</td></tr>
+          <tr><td>topic_score</td><td>NUMERIC(5,4)</td><td></td><td>Relevance score</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.6 chat_sessions</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Type</th>
+            <th>Constraints</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>session_id</td><td>UUID</td><td>PK</td><td>Conversation session identifier</td></tr>
+          <tr><td>user_id</td><td>UUID</td><td>FK → users.user_id</td><td>Owner of the session</td></tr>
+          <tr><td>session_name</td><td>VARCHAR(200)</td><td></td><td>Optional user-defined title</td></tr>
+          <tr><td>created_at</td><td>TIMESTAMP</td><td>NOT NULL</td><td>Creation time</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.7 chat_messages</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Type</th>
+            <th>Constraints</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>message_id</td><td>UUID</td><td>PK</td><td>Message identifier</td></tr>
+          <tr><td>session_id</td><td>UUID</td><td>FK → chat_sessions.session_id</td><td>Parent session</td></tr>
+          <tr><td>role</td><td>VARCHAR(20)</td><td>NOT NULL</td><td>user or assistant</td></tr>
+          <tr><td>message_text</td><td>TEXT</td><td>NOT NULL</td><td>User question or answer</td></tr>
+          <tr><td>created_at</td><td>TIMESTAMP</td><td>NOT NULL</td><td>Message time</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.8 retrieval_sources</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Type</th>
+            <th>Constraints</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>source_id</td><td>UUID</td><td>PK</td><td>Source identifier</td></tr>
+          <tr><td>message_id</td><td>UUID</td><td>FK → chat_messages.message_id</td><td>Related chat message</td></tr>
+          <tr><td>chunk_id</td><td>UUID</td><td>FK → document_chunks.chunk_id</td><td>Supporting chunk</td></tr>
+          <tr><td>citation_text</td><td>TEXT</td><td></td><td>Snippet used for answer grounding</td></tr>
+          <tr><td>similarity_score</td><td>NUMERIC(5,4)</td><td></td><td>Retrieval similarity score</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>4. Recommended Indexes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Table</th>
+            <th>Index</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>documents</td><td>idx_documents_user_id</td><td>List documents by owner</td></tr>
+          <tr><td>documents</td><td>idx_documents_status</td><td>Track processing status</td></tr>
+          <tr><td>document_chunks</td><td>idx_chunks_document_id</td><td>Fetch all chunks for a document</td></tr>
+          <tr><td>document_chunks</td><td>Chroma vector collection</td><td>Semantic similarity search</td></tr>
+          <tr><td>document_entities</td><td>idx_entities_document_id</td><td>Filter by document</td></tr>
+          <tr><td>chat_messages</td><td>idx_messages_session_id</td><td>Load conversation history</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>5. ERD Diagram</h2>
+      <div class="box">
+        <img src="ERD.svg" alt="Entity Relationship Diagram" style="width:100%; height:auto; display:block; border:1px solid #dce8f4; border-radius:10px; background:#fff;" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>6. Sample Entity Relationship Summary</h2>
+      <ul>
+        <li>A user uploads many documents.</li>
+        <li>A document contains many chunks and entities.</li>
+        <li>Each chunk can be retrieved and cited in many assistant responses.</li>
+        <li>Each conversation message can point to multiple evidence sources.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

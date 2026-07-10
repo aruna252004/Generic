@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Functional Requirements — AKDDA | Team 8</title>
+<style>
+  :root {
+    --primary: #1a3a5c; --accent: #0078d4; --accent2: #00b4d8;
+    --bg: #f4f7fb; --surface: #ffffff; --border: #d0dce8;
+    --text: #1e2d3d; --muted: #5a6a7a; --must: #d32f2f;
+    --should: #f57c00; --could: #388e3c; --approved: #1565c0;
+    --tag-bg: #e3f0fb; --warn: #fff3e0; --code-bg: #f0f4f8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg);
+    color: var(--text); font-size: 14px; line-height: 1.6; }
+  header { background: linear-gradient(135deg, var(--primary) 0%, #0d2137 100%);
+    color: #fff; padding: 36px 48px 28px; border-bottom: 4px solid var(--accent2); }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+  header h2 { font-size: 15px; font-weight: 400; opacity: .85; margin-bottom: 16px; }
+  .meta-grid { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 12px; opacity: .9; }
+  .meta-grid span { background: rgba(255,255,255,.12); padding: 3px 10px;
+    border-radius: 12px; }
+  nav { background: var(--primary); padding: 0 48px; display: flex; flex-wrap: wrap;
+    gap: 2px; }
+  nav a { color: #a8c8e8; text-decoration: none; padding: 10px 16px; font-size: 12px;
+    font-weight: 500; border-bottom: 3px solid transparent; transition: all .2s; }
+  nav a:hover { color: #fff; border-bottom-color: var(--accent2); }
+  main { max-width: 1100px; margin: 32px auto; padding: 0 24px 60px; }
+  .section { background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 28px; overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .section-header { background: var(--primary); color: #fff; padding: 14px 24px;
+    display: flex; align-items: center; gap: 12px; }
+  .section-header h2 { font-size: 15px; font-weight: 600; }
+  .step-badge { background: var(--accent2); color: #fff; border-radius: 50%;
+    width: 26px; height: 26px; display: flex; align-items: center;
+    justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .section-body { padding: 24px; }
+  .epic-header { background: linear-gradient(90deg,#e3f0fb,#f4f7fb);
+    border-left: 4px solid var(--accent); padding: 12px 20px;
+    margin: 0 -24px 24px; font-size: 14px; font-weight: 700; color: var(--primary); }
+  .fr-card { border: 1px solid var(--border); border-radius: 8px;
+    margin-bottom: 24px; overflow: hidden; }
+  .fr-card-header { background: var(--code-bg); padding: 12px 18px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .fr-id { background: var(--primary); color: #fff; padding: 4px 12px;
+    border-radius: 4px; font-size: 12px; font-weight: 700; }
+  .fr-title { font-weight: 600; font-size: 14px; flex: 1; }
+  .badge { padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .must { background: #fde8e8; color: var(--must); }
+  .should { background: #fff3e0; color: var(--should); }
+  .approved { background: #e3eefa; color: var(--approved); }
+  .fr-card-body { padding: 18px; }
+  .fr-meta { display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr));
+    gap: 10px; margin-bottom: 16px; }
+  .fr-meta-item { background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px 12px; }
+  .fr-meta-item label { display: block; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  .fr-meta-item span { font-size: 12px; color: var(--text); font-weight: 500; }
+  p { margin-bottom: 12px; }
+  h4 { font-size: 13px; color: var(--primary); margin: 16px 0 8px;
+    border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  ul li { margin-bottom: 5px; font-size: 13px; }
+  .ac-id { color: var(--accent); font-weight: 600; font-size: 11px;
+    display: inline-block; min-width: 120px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 12px; }
+  th { background: var(--primary); color: #fff; padding: 9px 12px;
+    text-align: left; font-weight: 600; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+  tr:hover td { background: var(--tag-bg); }
+  code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px;
+    font-family: 'Consolas','Courier New',monospace; font-size: 12px; color: #c7254e; }
+  .flow-diagram { background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px; font-family: monospace; font-size: 12px;
+    line-height: 1.8; white-space: pre; overflow-x: auto; margin-bottom: 16px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
+    gap: 8px; padding: 16px; }
+  .toc-item { background: var(--tag-bg); border: 1px solid #b3d4f0;
+    border-radius: 6px; padding: 10px 14px; font-size: 12px; }
+  .toc-item a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .toc-item a:hover { text-decoration: underline; }
+  footer { text-align: center; padding: 24px; color: var(--muted);
+    font-size: 11px; border-top: 1px solid var(--border); margin-top: 40px; }
+  @media(max-width:768px) { header { padding: 20px; } main { padding: 0 12px 40px; }
+    .fr-meta { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Functional Requirements Specification</h1>
+  <h2>AI Knowledge Discovery &amp; Decision Assistant (AKDDA)</h2>
+  <div class="meta-grid">
+    <span>Doc ID: FRS-001</span><span>Version: 1.0</span>
+    <span>Date: 2026-07-10</span><span>Status: BASELINE</span>
+    <span>Author: Team 8</span><span>14 Requirements &middot; 5 Epics</span>
+  </div>
+</header>
+<nav>
+  <a href="#overview">Overview</a><a href="#actors">Actors</a>
+  <a href="#epic01">EPIC-01</a><a href="#epic02">EPIC-02</a>
+  <a href="#epic03">EPIC-03</a><a href="#epic04">EPIC-04</a>
+  <a href="#epic05">EPIC-05</a><a href="#epic06">EPIC-06</a>
+  <a href="#gaps">Gaps</a><a href="#matrix">Matrix</a>
+</nav>
+<main>
+
+<!-- OVERVIEW -->
+<div class="section" id="overview">
+  <div class="section-header"><h2>1. Introduction &amp; System Overview</h2></div>
+  <div class="section-body">
+    <h4>Purpose</h4>
+    <p>This document defines the functional requirements for the <strong>AI Knowledge Discovery &amp; Decision Assistant (AKDDA)</strong> — an AI-powered enterprise application that ingests documents, builds semantic understanding, and assists users in making informed decisions through natural language interaction.</p>
+    <h4>ID Convention</h4>
+    <p>All requirements follow the scheme <code>FR-XXX</code>. Priority: <span class="badge must">MUST</span> = mandatory &nbsp;<span class="badge should">SHOULD</span> = high value. All IDs are stable for the Traceability Matrix.</p>
+    <h4>Functional Flow Pipeline</h4>
+    <div class="flow-diagram">[1] Upload → [2] Parse → [3] Entity Extract → [4] Embed
+      ↓
+[5] Index → [7] Query → [6] Semantic Search → [8] RAG Retrieve
+      ↓
+[9] LLM Reason → [10] Conflict Detect → [11] Summary + Cite → [12] Human Review</div>
+    <h4>Definitions</h4>
+    <table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+      <tr><td><code>LLM</code></td><td>Large Language Model</td></tr>
+      <tr><td><code>RAG</code></td><td>Retrieval-Augmented Generation</td></tr>
+      <tr><td><code>Vector DB</code></td><td>Database storing semantic embeddings for similarity search</td></tr>
+      <tr><td><code>Chunk</code></td><td>A sub-section of a document used as the unit of indexing and retrieval</td></tr>
+      <tr><td><code>Embedding</code></td><td>Numerical vector representation capturing semantic meaning of text</td></tr>
+      <tr><td><code>NER</code></td><td>Named Entity Recognition — extraction of structured entities from text</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ACTORS -->
+<div class="section" id="actors">
+  <div class="section-header"><h2>2. Actors / Personas</h2></div>
+  <div class="section-body">
+    <table><thead><tr><th>Actor ID</th><th>Name</th><th>Description</th></tr></thead><tbody>
+      <tr><td><code>ACT-001</code></td><td>Business Analyst</td><td>Primary user; uploads documents, asks questions, reviews insights</td></tr>
+      <tr><td><code>ACT-002</code></td><td>Executive</td><td>Consumes executive summaries and decision recommendations</td></tr>
+      <tr><td><code>ACT-003</code></td><td>Knowledge Manager</td><td>Manages document library, access controls, and data quality</td></tr>
+      <tr><td><code>ACT-004</code></td><td>System Administrator</td><td>Manages platform configuration, users, and infrastructure</td></tr>
+      <tr><td><code>ACT-005</code></td><td>AI/LLM System</td><td>Automated actor performing parsing, embedding, and reasoning</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- EPIC 01 -->
+<div class="section" id="epic01">
+  <div class="section-header"><h2>3. EPIC-01 — Document Ingestion &amp; Management</h2></div>
+  <div class="section-body">
+
+    <div class="fr-card" id="fr001">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-001</span>
+        <span class="fr-title">Document Upload</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-01</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 1</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-001, ACT-003</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall allow authenticated users to upload documents in multiple formats including PDF, DOCX, XLSX, PPTX, TXT, CSV, MSG and image-based PDFs.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-001-1</span> Accepts: .pdf .docx .doc .xlsx .xls .pptx .ppt .txt .csv .msg .eml</li>
+          <li><span class="ac-id">AC-FR-001-2</span> Max single file: 100 MB; max batch: 500 MB</li>
+          <li><span class="ac-id">AC-FR-001-3</span> Upload progress indicator displayed</li>
+          <li><span class="ac-id">AC-FR-001-4</span> Unique Document ID (<code>DOC-XXXXX</code>) assigned on success</li>
+          <li><span class="ac-id">AC-FR-001-5</span> Duplicate detection prompts: version or replace</li>
+          <li><span class="ac-id">AC-FR-001-6</span> Failed uploads return descriptive error without data loss</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fr-card" id="fr002">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-002</span>
+        <span class="fr-title">AI Document Processing &amp; Parsing</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-01</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 2</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-005</span></div>
+        </div>
+        <p><strong>Description:</strong> Upon upload, the system shall automatically parse and extract structured content including text, tables, images (OCR), and document structure.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-002-1</span> Text extraction accuracy ≥ 95% for native PDF/DOCX</li>
+          <li><span class="ac-id">AC-FR-002-2</span> Tables extracted with row/column structure preserved</li>
+          <li><span class="ac-id">AC-FR-002-3</span> OCR accuracy ≥ 85% for image-based PDFs</li>
+          <li><span class="ac-id">AC-FR-002-4</span> Document structure (headings, sections) preserved as metadata</li>
+          <li><span class="ac-id">AC-FR-002-5</span> Semantic chunking: 200–500 tokens with overlap</li>
+          <li><span class="ac-id">AC-FR-002-6</span> Status visible: Queued → Processing → Complete → Failed</li>
+          <li><span class="ac-id">AC-FR-002-7</span> Processing completes within 60s for documents up to 50 pages</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fr-card" id="fr003">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-003</span>
+        <span class="fr-title">Metadata &amp; Entity Extraction</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-01</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 3</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-005</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall use an LLM to automatically extract metadata, named entities, key topics, relationships, and important concepts from each document.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-003-1</span> Named entities: Person, Organisation, Date, Location, Policy Reference, Project, Financial Figure</li>
+          <li><span class="ac-id">AC-FR-003-2</span> Up to 10 key topic tags per document</li>
+          <li><span class="ac-id">AC-FR-003-3</span> Auto-generated document summary ≤ 200 words</li>
+          <li><span class="ac-id">AC-FR-003-4</span> Entity relationships captured where inferable</li>
+          <li><span class="ac-id">AC-FR-003-5</span> All metadata stored and searchable</li>
+          <li><span class="ac-id">AC-FR-003-6</span> Users can view and manually correct extracted metadata</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fr-card" id="fr004">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-004</span>
+        <span class="fr-title">Vector Embedding Generation</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-01</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 4</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-005</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall convert each document chunk into a high-dimensional vector embedding using a configurable pre-trained embedding model.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-004-1</span> Default model: text-embedding-ada-002 or equivalent (configurable)</li>
+          <li><span class="ac-id">AC-FR-004-2</span> Embeddings generated within 5 minutes of parsing completion</li>
+          <li><span class="ac-id">AC-FR-004-3</span> Consistent dimensionality across all documents in a workspace</li>
+          <li><span class="ac-id">AC-FR-004-4</span> Re-embedding triggered automatically on model change</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fr-card" id="fr005">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-005</span>
+        <span class="fr-title">Enterprise Knowledge Index</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-01</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 5</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-005, ACT-003</span></div>
+        </div>
+        <p><strong>Description:</strong> All chunks, embeddings, entities, and metadata shall be stored in a scalable, secure knowledge index supporting fast semantic retrieval.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-005-1</span> Supports ≥ 10 million chunks per workspace</li>
+          <li><span class="ac-id">AC-FR-005-2</span> Index query response ≤ 500 ms (p95)</li>
+          <li><span class="ac-id">AC-FR-005-3</span> Data encrypted at rest (AES-256)</li>
+          <li><span class="ac-id">AC-FR-005-4</span> Knowledge Manager can view index statistics</li>
+          <li><span class="ac-id">AC-FR-005-5</span> Document deletion removes all associated data</li>
+          <li><span class="ac-id">AC-FR-005-6</span> Multi-workspace isolation enforced</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EPIC 02 -->
+<div class="section" id="epic02">
+  <div class="section-header"><h2>4. EPIC-02 — Natural Language Query &amp; Retrieval</h2></div>
+  <div class="section-body">
+
+    <div class="fr-card" id="fr006">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-006</span>
+        <span class="fr-title">Semantic Search (Vector Search)</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-02</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 6</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-005</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall perform semantic vector search to identify the most relevant document chunks using cosine similarity or equivalent metric.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-006-1</span> Returns top-K relevant chunks (K configurable, default 10)</li>
+          <li><span class="ac-id">AC-FR-006-2</span> Each chunk includes similarity score, source doc ID, page/section ref</li>
+          <li><span class="ac-id">AC-FR-006-3</span> Filtering by document type, date range, topic tag, author</li>
+          <li><span class="ac-id">AC-FR-006-4</span> Search latency ≤ 500 ms (p95) for indexes up to 1M chunks</li>
+          <li><span class="ac-id">AC-FR-006-5</span> Hybrid search (semantic + keyword) supported</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fr-card" id="fr007">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-007</span>
+        <span class="fr-title">Natural Language Question Interface</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-02</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 7</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-001, ACT-002</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall provide a conversational chat interface where users ask questions in natural language with multi-turn context retention.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-007-1</span> Free-text input up to 2,000 characters</li>
+          <li><span class="ac-id">AC-FR-007-2</span> Multi-turn conversation context — minimum 10 prior turns</li>
+          <li><span class="ac-id">AC-FR-007-3</span> End-to-end response within 10 seconds</li>
+          <li><span class="ac-id">AC-FR-007-4</span> Scope filters: specific documents, types, date ranges</li>
+          <li><span class="ac-id">AC-FR-007-5</span> Conversation history persisted and retrievable</li>
+          <li><span class="ac-id">AC-FR-007-6</span> Follow-up question referencing prior answers supported</li>
+          <li><span class="ac-id">AC-FR-007-7</span> Keyboard accessible — WCAG 2.1 AA compliant</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fr-card" id="fr008">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-008</span>
+        <span class="fr-title">Relevant Context Retrieval (RAG)</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-02</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 8</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-005</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall implement a RAG pipeline that assembles top retrieved chunks into a coherent context window passed to the LLM for answer generation.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-008-1</span> Context window assembles top-K chunks within LLM token limit</li>
+          <li><span class="ac-id">AC-FR-008-2</span> Chunks ranked and de-duplicated before assembly</li>
+          <li><span class="ac-id">AC-FR-008-3</span> Each chunk retains source document reference</li>
+          <li><span class="ac-id">AC-FR-008-4</span> Low-confidence results notify user rather than hallucinate</li>
+          <li><span class="ac-id">AC-FR-008-5</span> Re-ranking (cross-encoder or LLM-based) supported</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EPIC 03 -->
+<div class="section" id="epic03">
+  <div class="section-header"><h2>5. EPIC-03 — AI Reasoning &amp; Insight Generation</h2></div>
+  <div class="section-body">
+
+    <div class="fr-card" id="fr009">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-009</span>
+        <span class="fr-title">LLM Reasoning &amp; Knowledge Synthesis</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-03</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 9</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-005</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall use an LLM to reason over assembled context, synthesise information from multiple sources, and generate accurate, grounded answers.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-009-1</span> Answers grounded strictly in retrieved context — no unsupported claims</li>
+          <li><span class="ac-id">AC-FR-009-2</span> Multi-document synthesis produces a unified response</li>
+          <li><span class="ac-id">AC-FR-009-3</span> LLM expresses uncertainty when evidence is insufficient</li>
+          <li><span class="ac-id">AC-FR-009-4</span> Structured output: Summary → Key Points → Source Citations</li>
+          <li><span class="ac-id">AC-FR-009-5</span> Response length configurable (default 500, max 2,000 tokens)</li>
+          <li><span class="ac-id">AC-FR-009-6</span> LLM model configurable by System Administrator</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fr-card" id="fr010">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-010</span>
+        <span class="fr-title">Conflict Detection &amp; Recommendation Engine</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-03</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 10</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-005</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall identify conflicting statements across documents, assess confidence, and generate actionable recommendations.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-010-1</span> Conflicting facts flagged with source docs, page, and excerpts</li>
+          <li><span class="ac-id">AC-FR-010-2</span> Each conflict presented with both conflicting excerpts</li>
+          <li><span class="ac-id">AC-FR-010-3</span> Confidence score (0–100%) per assertion</li>
+          <li><span class="ac-id">AC-FR-010-4</span> Minimum 2 actionable next-step recommendations per response</li>
+          <li><span class="ac-id">AC-FR-010-5</span> Recommendations cite supporting evidence</li>
+          <li><span class="ac-id">AC-FR-010-6</span> Conflict detection threshold configurable by Knowledge Manager</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fr-card" id="fr011">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-011</span>
+        <span class="fr-title">AI-Generated Summary with Source Citations</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-03</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 11</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-005, ACT-001</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall generate concise summaries with inline citations linking every claim to its source document, page, and section. Exportable as PDF/DOCX.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-011-1</span> Every claim includes inline citation <code>[DOC-XXXXX, p.N]</code></li>
+          <li><span class="ac-id">AC-FR-011-2</span> Citations are clickable — open source document at referenced location</li>
+          <li><span class="ac-id">AC-FR-011-3</span> Summary lengths: Brief ≤150w, Standard ≤500w, Detailed ≤1,500w</li>
+          <li><span class="ac-id">AC-FR-011-4</span> Exportable as PDF and DOCX</li>
+          <li><span class="ac-id">AC-FR-011-5</span> Executive Summary (≤1 page) available as dedicated output</li>
+          <li><span class="ac-id">AC-FR-011-6</span> Structured sections: Key Findings, Conflicts Identified, Recommended Next Steps</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EPIC 04 -->
+<div class="section" id="epic04">
+  <div class="section-header"><h2>6. EPIC-04 — Human Review &amp; Decision Support</h2></div>
+  <div class="section-body">
+    <div class="fr-card" id="fr012">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-012</span>
+        <span class="fr-title">Human Review &amp; Decision Support Interface</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-04</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 12</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-001, ACT-002</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall provide a structured review interface where users validate AI insights, annotate findings, accept/reject recommendations, and record decisions with an audit trail.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-012-1</span> Users can annotate any AI insight with free-text comments</li>
+          <li><span class="ac-id">AC-FR-012-2</span> Recommendations actionable: Accepted / Rejected / Deferred / Needs Clarification</li>
+          <li><span class="ac-id">AC-FR-012-3</span> All decisions timestamped and attributed to user (audit trail)</li>
+          <li><span class="ac-id">AC-FR-012-4</span> Decision record exportable with supporting summary as combined report</li>
+          <li><span class="ac-id">AC-FR-012-5</span> Reports shareable via email or secure link</li>
+          <li><span class="ac-id">AC-FR-012-6</span> Decisions versioned — history of decisions on a topic viewable</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EPIC 05 -->
+<div class="section" id="epic05">
+  <div class="section-header"><h2>7. EPIC-05 — Administration &amp; Security</h2></div>
+  <div class="section-body">
+
+    <div class="fr-card" id="fr013">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-013</span>
+        <span class="fr-title">User Authentication &amp; Access Control</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-05</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Cross-cutting</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-004, All</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall enforce authentication and role-based access control (RBAC) for all users and resources.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-013-1</span> SSO (SAML 2.0 / OAuth 2.0 / OIDC) and local auth supported</li>
+          <li><span class="ac-id">AC-FR-013-2</span> Roles: Admin, Knowledge Manager, Analyst, Executive</li>
+          <li><span class="ac-id">AC-FR-013-3</span> Permissions enforced at API level — not UI only</li>
+          <li><span class="ac-id">AC-FR-013-4</span> Lockout after 5 consecutive failed logins</li>
+          <li><span class="ac-id">AC-FR-013-5</span> JWT: 60 min expiry; refresh tokens: 8 hour expiry</li>
+          <li><span class="ac-id">AC-FR-013-6</span> All access events logged in audit trail</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fr-card" id="fr014">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-014</span>
+        <span class="fr-title">Audit Trail &amp; Activity Logging</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-05</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Cross-cutting</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-004</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall maintain a comprehensive, tamper-evident audit trail of all user actions and system events.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-014-1</span> All uploads, deletes, queries, and exports logged with user ID, timestamp, detail</li>
+          <li><span class="ac-id">AC-FR-014-2</span> Immutable append-only logs retained ≥ 12 months</li>
+          <li><span class="ac-id">AC-FR-014-3</span> Search/filter by user, action type, date range</li>
+          <li><span class="ac-id">AC-FR-014-4</span> Export audit logs as CSV</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EPIC 06 -->
+<div class="section" id="epic06">
+  <div class="section-header" style="background:linear-gradient(135deg,#4a148c,#6a1b9a)"><h2>8. EPIC-06 — Workspace &amp; Collaboration Management</h2></div>
+  <div class="section-body">
+
+    <div class="fr-card" id="fr015">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-015</span>
+        <span class="fr-title">Workspace &amp; Project Management</span>
+        <span class="badge must">MUST</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-06</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Cross-cutting</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-003, ACT-004</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall support creation and management of isolated workspaces so document collections, queries, and decisions are scoped per team or initiative with strict data isolation.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-015-1</span> Admins and Knowledge Managers can create, rename, and archive workspaces</li>
+          <li><span class="ac-id">AC-FR-015-2</span> Each workspace assigned unique ID (<code>WS-XXXXX</code>) and display name</li>
+          <li><span class="ac-id">AC-FR-015-3</span> Users assigned to workspaces with workspace-level role permissions</li>
+          <li><span class="ac-id">AC-FR-015-4</span> Documents, indexes, queries, and decisions fully isolated per workspace</li>
+          <li><span class="ac-id">AC-FR-015-5</span> Users can switch between assigned workspaces from the navigation header</li>
+          <li><span class="ac-id">AC-FR-015-6</span> Archiving disables upload/queries but retains data</li>
+          <li><span class="ac-id">AC-FR-015-7</span> Workspace usage statistics visible to Knowledge Manager</li>
+        </ul>
+        <h4>Business Rules</h4>
+        <ul>
+          <li><span class="ac-id">BR-FR-015-1</span> User cannot access any workspace they are not explicitly assigned to</li>
+          <li><span class="ac-id">BR-FR-015-2</span> Workspace deletion requires System Administrator role and explicit confirmation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fr-card" id="fr016">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-016</span>
+        <span class="fr-title">Document Version Management</span>
+        <span class="badge should">SHOULD</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-06</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 1 Extension</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-001, ACT-003</span></div>
+        </div>
+        <p><strong>Description:</strong> When a document with the same name or content hash is uploaded, the system shall create a new version rather than replacing the original, maintaining a complete version history.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-016-1</span> Duplicate upload presents: Create New Version or Replace options</li>
+          <li><span class="ac-id">AC-FR-016-2</span> Each version assigned version number (v1, v2…) appended to Document ID</li>
+          <li><span class="ac-id">AC-FR-016-3</span> All versions accessible from document detail page</li>
+          <li><span class="ac-id">AC-FR-016-4</span> Knowledge index uses latest version by default; queryable by specific version</li>
+          <li><span class="ac-id">AC-FR-016-5</span> Section-level diff summary between two versions available</li>
+          <li><span class="ac-id">AC-FR-016-6</span> Older versions archivable but not permanently deletable without KM role</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fr-card" id="fr017">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-017</span>
+        <span class="fr-title">Related Knowledge Discovery</span>
+        <span class="badge should">SHOULD</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-06</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Step 6 Extension</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-001, ACT-002</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall proactively surface related documents, topics, and entities semantically connected to the user's current query, enabling exploratory knowledge discovery beyond direct Q&amp;A.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-017-1</span> "Related Knowledge" panel shows up to 5 related sections ranked by similarity</li>
+          <li><span class="ac-id">AC-FR-017-2</span> Related items show document name, section, and relevance score</li>
+          <li><span class="ac-id">AC-FR-017-3</span> Clicking a related item opens a cited section summary</li>
+          <li><span class="ac-id">AC-FR-017-4</span> Knowledge graph view shows entity relationships across documents</li>
+          <li><span class="ac-id">AC-FR-017-5</span> System highlights when the same entity appears across multiple documents</li>
+          <li><span class="ac-id">AC-FR-017-6</span> Users can pin related items to their current session</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fr-card" id="fr018">
+      <div class="fr-card-header">
+        <span class="fr-id">FR-018</span>
+        <span class="fr-title">Notification &amp; Alert Management</span>
+        <span class="badge should">SHOULD</span><span class="badge approved">APPROVED</span>
+      </div>
+      <div class="fr-card-body">
+        <div class="fr-meta">
+          <div class="fr-meta-item"><label>Epic</label><span>EPIC-06</span></div>
+          <div class="fr-meta-item"><label>Flow Step</label><span>Cross-cutting</span></div>
+          <div class="fr-meta-item"><label>Actor(s)</label><span>ACT-001, ACT-003, ACT-004</span></div>
+        </div>
+        <p><strong>Description:</strong> The system shall provide in-app and email notifications for key events: document processing completion, conflict detection alerts, shared report access, and workspace activity summaries.</p>
+        <h4>Acceptance Criteria</h4>
+        <ul>
+          <li><span class="ac-id">AC-FR-018-1</span> In-app notification when document batch processing completes</li>
+          <li><span class="ac-id">AC-FR-018-2</span> Alert when new conflict detected in a workspace the user belongs to</li>
+          <li><span class="ac-id">AC-FR-018-3</span> Notification when a decision report is shared with the user</li>
+          <li><span class="ac-id">AC-FR-018-4</span> Weekly workspace activity digest for Knowledge Managers</li>
+          <li><span class="ac-id">AC-FR-018-5</span> All notification preferences configurable per user per type: In-App / Email / Off</li>
+          <li><span class="ac-id">AC-FR-018-6</span> System Administrators can view notification delivery log</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- GAP ANALYSIS -->
+<div class="section" id="gaps">
+  <div class="section-header" style="background:linear-gradient(135deg,#1b5e20,#2e7d32)"><h2>9. Gap Analysis Summary</h2></div>
+  <div class="section-body">
+    <p style="margin-bottom:12px">Gaps identified by comparing reference document (<code>1.Functional_Requirement.odt</code>) against the initial baseline (v1.0):</p>
+    <table>
+      <thead><tr><th>Gap ID</th><th>Area</th><th>Gap Description</th><th>Resolution</th></tr></thead>
+      <tbody>
+        <tr><td>GAP-001</td><td>FRD</td><td>Workspace/project scoping only in Business Rules, not a full FR</td><td>Added FR-015</td></tr>
+        <tr><td>GAP-002</td><td>FRD</td><td>Document versioning only as an AC item, not a full FR</td><td>Added FR-016</td></tr>
+        <tr><td>GAP-003</td><td>FRD</td><td>Related knowledge discovery not explicitly specified</td><td>Added FR-017</td></tr>
+        <tr><td>GAP-004</td><td>FRD</td><td>No notification/alert management requirement defined</td><td>Added FR-018</td></tr>
+        <tr><td>GAP-005</td><td>User Stories</td><td>No US covering workspace creation and management (FR-015)</td><td>Added US-021</td></tr>
+        <tr><td>GAP-006</td><td>User Stories</td><td>No US covering workspace switching (FR-015)</td><td>Added US-022</td></tr>
+        <tr><td>GAP-007</td><td>User Stories</td><td>No US covering document version history (FR-016)</td><td>Added US-023</td></tr>
+        <tr><td>GAP-008</td><td>User Stories</td><td>No US covering related knowledge exploration (FR-017)</td><td>Added US-024</td></tr>
+        <tr><td>GAP-009</td><td>User Stories</td><td>No US covering notification preferences (FR-018)</td><td>Added US-025</td></tr>
+        <tr><td>GAP-010</td><td>User Stories</td><td>No US covering workspace activity digest (FR-018)</td><td>Added US-026</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- REQUIREMENTS MATRIX -->
+<div class="section" id="matrix">
+  <div class="section-header"><h2>8. Functional Requirements Summary Matrix</h2></div>
+  <div class="section-body">
+    <table>
+      <thead><tr><th>FR ID</th><th>Name</th><th>Epic</th><th>Priority</th><th>Flow Step</th><th>Actor(s)</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#fr001">FR-001</a></td><td>Document Upload</td><td>EPIC-01</td><td><span class="badge must">MUST</span></td><td>Step 1</td><td>ACT-001, ACT-003</td></tr>
+        <tr><td><a href="#fr002">FR-002</a></td><td>AI Document Processing &amp; Parsing</td><td>EPIC-01</td><td><span class="badge must">MUST</span></td><td>Step 2</td><td>ACT-005</td></tr>
+        <tr><td><a href="#fr003">FR-003</a></td><td>Metadata &amp; Entity Extraction</td><td>EPIC-01</td><td><span class="badge must">MUST</span></td><td>Step 3</td><td>ACT-005</td></tr>
+        <tr><td><a href="#fr004">FR-004</a></td><td>Vector Embedding Generation</td><td>EPIC-01</td><td><span class="badge must">MUST</span></td><td>Step 4</td><td>ACT-005</td></tr>
+        <tr><td><a href="#fr005">FR-005</a></td><td>Enterprise Knowledge Index</td><td>EPIC-01</td><td><span class="badge must">MUST</span></td><td>Step 5</td><td>ACT-005, ACT-003</td></tr>
+        <tr><td><a href="#fr006">FR-006</a></td><td>Semantic Search (Vector Search)</td><td>EPIC-02</td><td><span class="badge must">MUST</span></td><td>Step 6</td><td>ACT-005</td></tr>
+        <tr><td><a href="#fr007">FR-007</a></td><td>Natural Language Question Interface</td><td>EPIC-02</td><td><span class="badge must">MUST</span></td><td>Step 7</td><td>ACT-001, ACT-002</td></tr>
+        <tr><td><a href="#fr008">FR-008</a></td><td>Relevant Context Retrieval (RAG)</td><td>EPIC-02</td><td><span class="badge must">MUST</span></td><td>Step 8</td><td>ACT-005</td></tr>
+        <tr><td><a href="#fr009">FR-009</a></td><td>LLM Reasoning &amp; Knowledge Synthesis</td><td>EPIC-03</td><td><span class="badge must">MUST</span></td><td>Step 9</td><td>ACT-005</td></tr>
+        <tr><td><a href="#fr010">FR-010</a></td><td>Conflict Detection &amp; Recommendations</td><td>EPIC-03</td><td><span class="badge must">MUST</span></td><td>Step 10</td><td>ACT-005</td></tr>
+        <tr><td><a href="#fr011">FR-011</a></td><td>AI Summary with Source Citations</td><td>EPIC-03</td><td><span class="badge must">MUST</span></td><td>Step 11</td><td>ACT-005, ACT-001</td></tr>
+        <tr><td><a href="#fr012">FR-012</a></td><td>Human Review &amp; Decision Support</td><td>EPIC-04</td><td><span class="badge must">MUST</span></td><td>Step 12</td><td>ACT-001, ACT-002</td></tr>
+        <tr><td><a href="#fr013">FR-013</a></td><td>User Authentication &amp; Access Control</td><td>EPIC-05</td><td><span class="badge must">MUST</span></td><td>Cross-cut</td><td>ACT-004, All</td></tr>
+        <tr><td><a href="#fr014">FR-014</a></td><td>Audit Trail &amp; Activity Logging</td><td>EPIC-05</td><td><span class="badge must">MUST</span></td><td>Cross-cut</td><td>ACT-004</td></tr>
+        <tr><td><a href="#fr015">FR-015</a></td><td>Workspace &amp; Project Management</td><td>EPIC-06</td><td><span class="badge must">MUST</span></td><td>Cross-cut</td><td>ACT-003, ACT-004</td></tr>
+        <tr><td><a href="#fr016">FR-016</a></td><td>Document Version Management</td><td>EPIC-06</td><td><span class="badge should">SHOULD</span></td><td>Step 1 Ext.</td><td>ACT-001, ACT-003</td></tr>
+        <tr><td><a href="#fr017">FR-017</a></td><td>Related Knowledge Discovery</td><td>EPIC-06</td><td><span class="badge should">SHOULD</span></td><td>Step 6 Ext.</td><td>ACT-001, ACT-002</td></tr>
+        <tr><td><a href="#fr018">FR-018</a></td><td>Notification &amp; Alert Management</td><td>EPIC-06</td><td><span class="badge should">SHOULD</span></td><td>Cross-cut</td><td>ACT-001, ACT-003, ACT-004</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+<footer>
+  <p>AI Knowledge Discovery &amp; Decision Assistant &mdash; FRS-001 v1.0 &mdash; Team 8 &mdash; 2026-07-10</p>
+  <p style="margin-top:4px">All FR IDs are stable references for the Traceability Matrix.</p>
+</footer>
+</body>
+</html>
